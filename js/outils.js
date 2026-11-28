@@ -143,14 +143,15 @@ function timerRender() {
 
 /* ---------- Loupe sur la cible (pendant la visée au doigt) ---------- */
 const LOUPE_D = 124;                      // diamètre de la bulle, en pixels
-let loupeEl = null, loupeSvg = null, loupeZone = null, loupeOn = false;
+let loupeEl = null, loupeSvg = null, loupeZone = null, loupeCirc = null, loupeOn = false;
 function loupeInit() {
   loupeEl = document.createElement('div');
   loupeEl.id = 'loupe'; loupeEl.hidden = true; loupeEl.setAttribute('aria-hidden', 'true');
-  loupeEl.innerHTML = '<svg></svg><i class="lp-h"></i><i class="lp-v"></i><b class="lp-z"></b>';
+  loupeEl.innerHTML = '<svg></svg><i class="lp-h"></i><i class="lp-v"></i><i class="lp-c"></i><b class="lp-z"></b>';
   document.body.appendChild(loupeEl);
   loupeSvg = loupeEl.querySelector('svg');
   loupeZone = loupeEl.querySelector('.lp-z');
+  loupeCirc = loupeEl.querySelector('.lp-c');
 }
 function loupeStart() {
   if (!getPrefs().loupe || !app.session) return;
@@ -173,7 +174,10 @@ function loupeMove(pt) {
   cx = Math.max(R + 6, Math.min(W - R - 6, cx));
   cy = Math.max(R + 6, Math.min(H - R - 6, cy));
   loupeEl.style.transform = `translate(${(cx - R).toFixed(0)}px, ${(cy - R).toFixed(0)}px)`;
-  const z = zoneAt(pt.x, pt.y, face(app.session.config));
+  const fc = face(app.session.config), z = zoneAt(pt.x, pt.y, fc);
+  const dc = 2 * fc.arrowU * getPrefs().loupeZoom * ctm.a;              // cercle de la flèche, à l'échelle de la loupe (px)
+  loupeCirc.style.display = dc > 0 ? 'block' : 'none';
+  loupeCirc.style.width = loupeCirc.style.height = dc.toFixed(1) + 'px';
   loupeZone.textContent = z;
   loupeZone.className = 'lp-z ' + zoneClass(z);
   loupeEl.hidden = false;

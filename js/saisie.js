@@ -373,8 +373,8 @@ function renderPending() {
     ? `<line x1="${x}" y1="${y}" x2="${p.finger.x.toFixed(1)}" y2="${p.finger.y.toFixed(1)}" stroke="#111" stroke-width=".7" stroke-dasharray="1.5 1.5" opacity=".6"/>` +
       `<circle cx="${p.finger.x.toFixed(1)}" cy="${p.finger.y.toFixed(1)}" r="2" fill="#111" opacity=".35"/>` : '';
   layer.innerHTML = guide +
-    `<circle cx="${x}" cy="${y}" r="4.5" fill="none" stroke="#fff" stroke-width="2.4"/>` +
-    `<circle cx="${x}" cy="${y}" r="4.5" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="2 1.5"/>` +
+    (fc.arrowU > 0 ? `<circle cx="${x}" cy="${y}" r="${fc.arrowU.toFixed(2)}" fill="none" stroke="#fff" stroke-width="1.4"/>` +
+      `<circle cx="${x}" cy="${y}" r="${fc.arrowU.toFixed(2)}" fill="none" stroke="#111" stroke-width=".5"/>` : '') +
     `<path d="M${x - 9} ${y}H${+x + 9}M${x} ${y - 9}V${+y + 9}" stroke="#fff" stroke-width="2.2"/>` +
     `<path d="M${x - 9} ${y}H${+x + 9}M${x} ${y - 9}V${+y + 9}" stroke="#111" stroke-width=".8"/>`;
   info.className = '';
