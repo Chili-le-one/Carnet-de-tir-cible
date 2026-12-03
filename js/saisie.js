@@ -168,6 +168,7 @@ function finishSession(early) {
   s.finished = true;
   if (early) s.endedEarly = true; else delete s.endedEarly;
   archive(s);
+  medalCheck();
   store.del(KEYS.unfinished);
   if (getPrefs().autoDl && !IS_IOS) autoDownload();
   copySave('fin de séance');

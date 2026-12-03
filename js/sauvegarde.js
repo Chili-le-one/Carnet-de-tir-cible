@@ -145,7 +145,7 @@ async function copyJSON() {
 async function resetAll() {
   if (!(await askConfirm('Supprimer définitivement TOUTES les séances de cet appareil ? Pensez à exporter une sauvegarde avant.', 'Tout supprimer'))) return;
   copySave('avant effacement total');
-  [KEYS.sessions, KEYS.unfinished, KEYS.volumes, KEYS.rejected].forEach(k => store.del(k));
+  [KEYS.sessions, KEYS.unfinished, KEYS.volumes, KEYS.rejected, KEYS.medals].forEach(k => store.del(k));
   app.sessions = [];
   setSession(null);
   toast('Toutes les données ont été supprimées.');

@@ -377,6 +377,7 @@ function renderStats() {
   fillFilters();
   renderVolume();
   renderMonth();
+  renderMedals();
   const d = $('#f-dist').value, t = $('#f-target').value, bw = $('#f-bow').value;
   const data = app.sessions.filter(s => (d === 'ALL' || s.config.distance === d) && (t === 'ALL' || String(s.config.targetType) === t) && (bw === 'ALL' || s.bow === bw));
   $('#stats-empty').hidden = data.length > 0;

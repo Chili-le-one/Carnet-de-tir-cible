@@ -28,6 +28,7 @@ const KEYS = {
   templates: 'carnet_tir_modeles',
   sheets: 'carnet_tir_fiches',
   volumes: 'carnet_tir_volumes',
+  medals: 'carnet_tir_medailles_vues',   // identifiants des médailles déjà annoncées (les médailles elles-mêmes se recalculent)
   rejected: 'carnet_tir_rejetees'   // séances illisibles ou invalides, mises à l'abri au lieu d'être effacées
 };
 
@@ -35,7 +36,7 @@ const PRESETS = [
   { label: 'Salle 2×30 flèches',   distance: '18m', target: '40',  ape: 3, ends: 20 },
   { label: 'Entraînement 30 flèches', distance: '18m', target: '40', ape: 3, ends: 10 },
   { label: 'Trispot 18 m',          distance: '18m', target: 'Trispot', ape: 3, ends: 20 },
-  { label: 'Extérieur 72 flèches',  distance: '70m', target: '120', ape: 6, ends: 12 }
+  { label: 'Extérieur 72 flèches',  distance: '70m', target: '122', ape: 6, ends: 12 }
 ];
 
 /* ---------- Utilitaires ---------- */
@@ -207,12 +208,25 @@ function isValidSession(s) {
     && (s.trial === undefined || s.trial === null || Array.isArray(s.trial))
     && s.ends.every(e => e === null || e === undefined || (Array.isArray(e) && e.every(a => a && typeof a.valStr === 'string' && Number.isFinite(+a.scoreVal)))));
 }
+/* Le blason de 120 cm devient 122 cm (taille réelle). Les anciennes séances, sauvegardes, copies et modèles
+   sont convertis au chargement ; les scores déjà enregistrés ne changent pas. */
+const fixTarget = v => String(v) === '120' ? '122' : String(v);
+(function migrateTargets() {
+  try {
+    const tpls = store.get(KEYS.templates, null);
+    if (Array.isArray(tpls) && tpls.some(x => x && String(x.target) === '120'))
+      store.set(KEYS.templates, tpls.map(x => x && String(x.target) === '120' ? Object.assign({}, x, { target: '122' }) : x));
+    const cfg = store.get(KEYS.cfg, null);
+    if (cfg && String(cfg.target) === '120') store.set(KEYS.cfg, Object.assign({}, cfg, { target: '122' }));
+  } catch (e) {}
+})();
+
 function normalizeSession(s) {
   const c = s.config;
   c.arrowsPerEnd = parseInt(c.arrowsPerEnd, 10);
   c.totalEnds = parseInt(c.totalEnds, 10);
   c.distance = String(c.distance);
-  c.targetType = String(c.targetType);
+  c.targetType = fixTarget(c.targetType);
   s.currentEndIndex = Number.isFinite(+s.currentEndIndex) ? +s.currentEndIndex : 0;
   c.trialEnds = Math.max(0, parseInt(c.trialEnds, 10) || 0);
   if (!c.trialEnds) delete c.trialEnds;
