@@ -9,13 +9,17 @@ Les dates sont celles de la mise à disposition des fichiers.
 ---
 
 ## v37 — 2 décembre 2026
-*Fichiers modifiés : `index.html`, `sw.js`, `STRUCTURE.md`, `CHANGELOG.md`, `js/core.js`, `js/sauvegarde.js`, `js/actions.js` (numéro de version).*
+*Nouveau fichier : `js/medailles.js`. Fichiers modifiés : `index.html`, `style.css`, `sw.js`, `STRUCTURE.md`, `CHANGELOG.md`, `js/core.js`, `js/sauvegarde.js`, `js/stats.js`, `js/saisie.js`, `js/ordre.js`, `js/actions.js` (numéro de version).*
+
+### Ajouts
+- **Médailles** (onglet Stats) : environ 135 médailles à difficulté progressive, en cinq niveaux (bronze, argent, or, platine, diamant). Familles : flèches tirées, séances, jours et semaines d'affilée, journée et semaine chargées, 10 et X, séries dans le bleu, le rouge et le jaune, sans raté, belle volée (en % du maximum), moyenne de séance, records battus, distances, blasons, concours, et cinq défis (lève-tôt, noctambule, week-end complet, trispot, retour en forme). Une médaille se calcule depuis vos séances et vos volumes, donc les anciennes séances comptent déjà. La carte montre les trois prochaines à débloquer avec leur progression. Un message félicite à chaque nouvelle médaille.
+- **Séances ignorées** (Réglages → Sauvegarde) : une ligne « N séances ignorées », visible seulement s'il y en a, avec **Exporter** (fichier JSON à faire réparer) et **Vider** (avec confirmation). « Tout supprimer » vide aussi cette liste.
 
 ### Corrections
 - **Une séance ne peut plus disparaître en silence.** Avant, une séance refusée par la validation (`isValidSession`), ou un stockage illisible, était écartée au chargement puis effacée au prochain enregistrement. Elle est maintenant copiée dans `carnet_tir_rejetees` (50 entrées au plus, sans doublon), avec un message qui renvoie à Réglages → Sauvegarde. Une séance en cours invalide est traitée de la même façon.
 
-### Ajouts
-- **Séances ignorées** (Réglages → Sauvegarde) : une ligne « N séances ignorées », visible seulement s'il y en a, avec **Exporter** (fichier JSON à faire réparer) et **Vider** (avec confirmation). « Tout supprimer » vide aussi cette liste.
+### Modifications
+- **Blason 122 cm** (à la place de « 120 cm », qui n'est pas une taille réelle). Les anciennes séances, sauvegardes, copies automatiques et modèles sont convertis au chargement. Les scores déjà enregistrés ne changent pas ; seules les conversions en cm (groupement, justesse) tiennent compte du vrai diamètre.
 
 ### À noter
 - Les textes de cette fonction ne sont pas encore traduits en anglais (`i18n.js`).

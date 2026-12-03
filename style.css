@@ -349,3 +349,19 @@ details.hitem>summary,details.hitem[open]>summary{margin-bottom:0;padding:12px 1
 .h-chips{margin-top:6px;gap:6px}
 .h-body{padding:12px 14px 14px;border-top:1px solid var(--line)}
 .h-actions{margin-top:10px}
+
+/* Médailles (v37) */
+.medal{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.medal-ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--soft);border:3px solid var(--mc,var(--line))}
+.medal.lock .medal-ic{filter:grayscale(1);opacity:.45}
+.medal>div:last-child{min-width:0;flex:1}
+.medal b{display:block;font-size:15px;line-height:1.25}
+.medal small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
+.medal .rk{display:block;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mc)}
+.medal.lock .rk{opacity:.7}
+.medal .progress{height:5px;margin:6px 0 3px}
+.medal.new .medal-ic{box-shadow:0 0 0 3px var(--mc)}
+details.medal-fam{border-top:1px solid var(--line)}
+details.medal-fam>summary{display:flex;justify-content:space-between;gap:8px;padding:12px 0;font-weight:650;cursor:pointer;list-style:none}
+details.medal-fam>summary::-webkit-details-marker{display:none}
+details.medal-fam[open]>summary{padding-bottom:4px}
