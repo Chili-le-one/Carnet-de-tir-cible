@@ -301,6 +301,14 @@
         <button class="btn big" data-action="restore-open"><span data-i="download"></span>Restaurer</button>
       </div>
       <p class="muted hint" style="margin:10px 0 0;font-size:13px">L'appli fait aussi seule des copies de sécurité sur l'appareil : une par jour, une à la fin de chaque séance et une avant toute suppression.</p>
+      <div id="rejected-box" hidden>
+        <p style="margin:12px 0 6px;font-weight:650"><span id="rejected-count"></span></p>
+        <p class="muted" style="margin:0 0 8px;font-size:13px">Ces séances n'ont pas pu être relues par l'appli, mais elles n'ont pas été effacées. Exportez-les pour les faire réparer, puis videz la liste.</p>
+        <div class="grid2">
+          <button class="btn" id="rejected-export"><span data-i="download"></span>Exporter</button>
+          <button class="btn danger" id="rejected-clear"><span data-i="trash"></span>Vider</button>
+        </div>
+      </div>
       <details class="adv">
         <summary>Options avancées</summary>
         <div class="fields">

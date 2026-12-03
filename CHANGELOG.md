@@ -8,6 +8,97 @@ Les dates sont celles de la mise à disposition des fichiers.
 
 ---
 
+## v37 — 2 décembre 2026
+*Fichiers modifiés : `index.html`, `sw.js`, `STRUCTURE.md`, `CHANGELOG.md`, `js/core.js`, `js/sauvegarde.js`, `js/actions.js` (numéro de version).*
+
+### Corrections
+- **Une séance ne peut plus disparaître en silence.** Avant, une séance refusée par la validation (`isValidSession`), ou un stockage illisible, était écartée au chargement puis effacée au prochain enregistrement. Elle est maintenant copiée dans `carnet_tir_rejetees` (50 entrées au plus, sans doublon), avec un message qui renvoie à Réglages → Sauvegarde. Une séance en cours invalide est traitée de la même façon.
+
+### Ajouts
+- **Séances ignorées** (Réglages → Sauvegarde) : une ligne « N séances ignorées », visible seulement s'il y en a, avec **Exporter** (fichier JSON à faire réparer) et **Vider** (avec confirmation). « Tout supprimer » vide aussi cette liste.
+
+### À noter
+- Les textes de cette fonction ne sont pas encore traduits en anglais (`i18n.js`).
+- Pas de réintégration automatique : une séance refusée l'est pour une raison, il faut la regarder d'abord.
+
+---
+
+## v36 — 28 novembre 2026
+*Fichiers modifiés : `js/saisie.js`, `js/outils.js`, `style.css`, `js/actions.js`, `sw.js`.*
+
+### Modifications
+- **Mire de la cible** : en plus de la croix, un cercle fin au diamètre réel de la flèche (fiche de réglage) remplace l'ancien cercle en pointillés. La loupe affiche le même cercle à son échelle. Sans diamètre de flèche, aucun cercle n'est dessiné.
+
+---
+
+## v35 — 13 novembre 2026
+*Fichiers modifiés : `index.html`, `themes.css`, `i18n.js`, `js/main.js`, `js/core.js`, `js/actions.js`, `sw.js`.*
+
+### Ajouts
+- **Bandeau « Nouvelle version disponible »** : affiché quand l'appli, déjà installée, a téléchargé une mise à jour. L'appli cherche aussi une mise à jour au retour au premier plan. Le bouton recharge l'application.
+- Nouvelles icônes pour les quatre onglets (Saisie, Stats, Historique, Réglages).
+- Traduction anglaise des textes des volumes, du mode simple, du bandeau et du thème Épuré.
+
+### Modifications
+- Stats : la carte Objectif est repliée par défaut et les lignes repliables sont plus nettes.
+
+---
+
+## v34 — 13 novembre 2026
+*Fichiers modifiés : `index.html`, `themes.css`, `js/saisie.js`, `js/actions.js`, `sw.js`. Inclut les v32 et v33.*
+
+### Modifications
+- **Saisie** : une pastille « volées × flèches » à côté de la distance et de la cible.
+- **Réglages en mode simple par défaut** : les sections Fiches de réglage, Journal du matériel, Modèles de séance, Disposition et Zone sensible sont masquées jusqu'au bouton « Tout afficher » (« Mode simple » pour les recacher).
+
+---
+
+## v33 — 13 novembre 2026
+*Fichiers modifiés : `themes.css`, `index.html`, `js/actions.js`, `sw.js`, `STRUCTURE.md`. Inclut la v32.*
+
+### Modifications
+- **Stats** : « Filtrer l'analyse » devient une carte dépliable ; les chiffres clés passent sur trois colonnes, sans cadre.
+- **Historique** : lignes plus compactes, pastilles sans fond.
+
+---
+
+## v32 — 13 novembre 2026
+*Fichiers modifiés : `themes.css`, `index.html`, `js/actions.js`, `sw.js`.*
+
+### Ajouts
+- **Thème « Épuré »** (Réglages → Préférences) : fond uni, cartes sans cadre avec un séparateur fin, une seule couleur d'accent, onglets simplifiés. Le thème par défaut reste « Carnet de terrain ».
+
+### Modifications
+- **Saisie** : « Saisie rapide » et « Terminer » sont regroupés dans un menu « Options ⋯ ».
+
+---
+
+## v31 — 12 novembre 2026
+*Fichiers modifiés : `js/core.js`, `js/historique.js`, `js/stats.js`, `js/actions.js`, `js/sauvegarde.js`, `sw.js`. Inclut la v30, jamais installée.*
+
+### Ajouts
+- **Volumes de flèches sans score** : dans le calendrier de l'Historique, le jour choisi permet d'ajouter un nombre de flèches (1 à 5000) avec une note facultative, et de le retirer. Compté dans le calendrier, le bloc Volume d'entraînement des Stats et l'objectif de la semaine ; jamais dans les scores, moyennes ni records. Inclus dans l'export et l'import JSON, les copies automatiques et l'effacement total.
+
+### À noter
+- Les textes de cette fonction ont été traduits en anglais dans la v35.
+
+---
+
+## v29 — 11 novembre 2026
+*Nouveau fichier : `js/ui.js`. Autres fichiers modifiés : détail non retrouvé.*
+
+### Modifications
+- **Refonte de l'interface** : bande du haut supprimée (« Nouvelle séance » passe dans l'onglet Saisie), bouton « i » pour les explications, Stats en cartes repliables, Historique avec séances et calendrier réductibles (« Tout réduire / Tout déplier »), Réglages en 9 sous-menus.
+
+---
+
+## v28
+*Détail non retrouvé.*
+
+- Version intermédiaire : cache `carnet-tir-cible-v28`, mais le numéro affiché dans Réglages est resté à v27.
+
+---
+
 ## v27 — 8 novembre 2026
 *Fichiers modifiés : `index.html`, `sw.js`, `STRUCTURE.md`, `js/core.js`, `js/actions.js`, `js/historique.js`. Nouveau : `js/concours.js`.*
 
