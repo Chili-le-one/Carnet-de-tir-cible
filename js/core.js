@@ -27,7 +27,8 @@ const KEYS = {
   contests: 'carnet_tir_concours',
   templates: 'carnet_tir_modeles',
   sheets: 'carnet_tir_fiches',
-  volumes: 'carnet_tir_volumes'
+  volumes: 'carnet_tir_volumes',
+  rejected: 'carnet_tir_rejetees'   // séances illisibles ou invalides, mises à l'abri au lieu d'être effacées
 };
 
 const PRESETS = [
@@ -246,12 +247,37 @@ const app = {
   reorder: null
 };
 
+/* Quarantaine : une séance rejetée par isValidSession (ou un stockage illisible) n'est plus perdue
+   au prochain enregistrement : elle est copiée dans KEYS.rejected (50 entrées au plus, sans doublon). */
+function quarantine(items, why) {
+  if (!items.length) return 0;
+  const old = store.get(KEYS.rejected, []);
+  const list = Array.isArray(old) ? old : [];
+  const seen = new Set(list.map(r => JSON.stringify(r.data)));
+  const fresh = items.filter(x => !seen.has(JSON.stringify(x)));
+  if (fresh.length) store.set(KEYS.rejected, list.concat(fresh.map(data => ({ at: new Date().toISOString(), why, data }))).slice(-50));
+  return fresh.length;
+}
 function loadSessions() {
-  const raw = store.get(KEYS.sessions, []);
-  return (Array.isArray(raw) ? raw : []).filter(isValidSession).map(normalizeSession);
+  let raw = [];
+  try {
+    const txt = localStorage.getItem(KEYS.sessions);
+    if (txt !== null) {
+      try { raw = JSON.parse(txt); }
+      catch (e) { quarantine([txt], 'stockage illisible'); toast('Les séances enregistrées sont illisibles : une copie a été mise à l\u2019abri (Réglages > Sauvegarde).', 'error'); raw = []; }
+    }
+  } catch (e) { raw = []; }
+  const list = Array.isArray(raw) ? raw : [];
+  const bad = list.filter(s => !isValidSession(s));
+  if (bad.length && quarantine(bad, 'séance invalide')) toast(`${bad.length} séance(s) ignorée(s) : copie mise à l\u2019abri (Réglages > Sauvegarde).`, 'error');
+  return list.filter(isValidSession).map(normalizeSession);
 }
 const saveSessions = () => { const ok = store.set(KEYS.sessions, app.sessions); renderBackupBanner(); return ok; };
-const loadUnfinished = () => { const u = store.get(KEYS.unfinished, null); return isValidSession(u) ? normalizeSession(u) : null; };
+const loadUnfinished = () => {
+  const u = store.get(KEYS.unfinished, null);
+  if (u && !isValidSession(u)) quarantine([u], 'séance en cours invalide');
+  return isValidSession(u) ? normalizeSession(u) : null;
+};
 function persist() {
   if (app.session && !app.session.finished) store.set(KEYS.unfinished, app.session);
 }

@@ -145,7 +145,7 @@ async function copyJSON() {
 async function resetAll() {
   if (!(await askConfirm('Supprimer définitivement TOUTES les séances de cet appareil ? Pensez à exporter une sauvegarde avant.', 'Tout supprimer'))) return;
   copySave('avant effacement total');
-  [KEYS.sessions, KEYS.unfinished, KEYS.volumes].forEach(k => store.del(k));
+  [KEYS.sessions, KEYS.unfinished, KEYS.volumes, KEYS.rejected].forEach(k => store.del(k));
   app.sessions = [];
   setSession(null);
   toast('Toutes les données ont été supprimées.');
@@ -183,6 +183,7 @@ async function copySave(reason) {
   } catch (e) {}
 }
 async function renderCopies() {
+  renderRejected();
   const box = $('#copies-list');
   let all = [];
   try { all = await copiesAll(); } catch (e) {}
@@ -217,6 +218,30 @@ function autoDownload() {
   const d = new Date(), hm = String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
   download(`carnet_tir_cible_${today()}_${hm}.json`, backupJson(true), 'application/json');
   markBackedUp();
+}
+
+/* ---------- Séances ignorées (mises à l'abri par core.js, quarantine()) ---------- */
+const rejectedList = () => { const r = store.get(KEYS.rejected, []); return Array.isArray(r) ? r : []; };
+function renderRejected() {
+  const box = $('#rejected-box');
+  if (!box) return;
+  const n = rejectedList().length;
+  box.hidden = !n;
+  if (!n) return;
+  $('#rejected-count').textContent = `${n} séance${n > 1 ? 's' : ''} ignorée${n > 1 ? 's' : ''}`;
+  $('#rejected-export').onclick = exportRejected;
+  $('#rejected-clear').onclick = clearRejected;
+}
+function exportRejected() {
+  const list = rejectedList();
+  if (!list.length) { toast('Aucune séance ignorée.'); return; }
+  download(`carnet_tir_cible_ignorees_${today()}.json`, JSON.stringify({ app: 'carnet-tir-cible', rejected: list }, null, 2), 'application/json');
+}
+async function clearRejected() {
+  if (!(await askConfirm('Vider la liste des séances ignorées ? Pensez à les exporter avant : elles seront perdues.', 'Vider'))) return;
+  store.del(KEYS.rejected);
+  renderRejected();
+  toast('Liste vidée.');
 }
 
 /* ---------- Partager l'application ---------- */
