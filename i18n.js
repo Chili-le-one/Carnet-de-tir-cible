@@ -12,6 +12,16 @@
   if (lang === 'fr') return;
 
   var EXACT = {
+    "Records": "Records",
+    "Cibles": "Targets",
+    "Suivi": "Tracking",
+    "Liste": "List",
+    "Calendrier": "Calendar",
+    "Médailles": "Medals",
+    "‹ Réglages": "‹ Settings",
+    "Archer, arc, type d'arc": "Archer, bow, bow type",
+    "Thème, langue, minuteur, loupe": "Theme, language, timer, magnifier",
+    "Export, import, copies": "Export, import, copies",
     "Mode simple : réglages avancés masqués": "Simple mode: advanced settings hidden", "Tout afficher": "Show all", "Mode simple": "Simple mode",
     "Épuré (fond uni, une couleur d'accent)": "Clean (plain background, single accent colour)",
     "Flèches tirées ce jour (sans score)": "Arrows shot that day (no score)", "Note (facultatif)": "Note (optional)", "+ Ajouter ce volume": "+ Add this volume",

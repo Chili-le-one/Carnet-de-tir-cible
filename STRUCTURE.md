@@ -30,7 +30,7 @@ Aucun fichier n'a besoin d'être compilé : on met tout le dossier en ligne tel 
 | `fiches.js` | Fiches de réglage par arc : variantes datées, choix à la nouvelle séance, fusion à l'import | 8 Ko |
 | `ordre.js` | Version et ordre des blocs (mode Disposition) | 4 Ko |
 | `actions.js` | Navigation entre onglets et table des boutons | 6 Ko |
-| `ui.js` | Bouton « i » (explications `.hint` d'une carte) et cartes dépliables de l'onglet Stats | 3 Ko |
+| `ui.js` | Bouton « i » (explications `.hint` d'une carte), sous-onglets des Stats, pages des Réglages | 3 Ko |
 | `events.js` | Écouteurs d'événements | 5 Ko |
 | `main.js` | Démarrage | 2 Ko |
 
@@ -43,6 +43,7 @@ Les fichiers de `js/` sont des scripts classiques : ils partagent leurs variable
 - **Dans une demande, indiquer le ou les fichiers concernés** : seuls ceux-là sont relus et renvoyés.
 
 ## Historique des versions
+- **v38 (7 déc. 2026)** : plus de tiroirs. Stats : sous-onglets (`#stats-subs`, `statsSub()` dans `js/ui.js`) ; chaque bloc porte `data-grp` (resume, records, cibles, suivi, medailles) et reçoit `.sub-off` s'il n'est pas dans la section choisie. Historique : bascule Liste / Calendrier (`histView()` dans `js/historique.js`). Réglages : menu `#set-home` + pages `.set-sec[data-set]` (`setOpen()` dans `js/ui.js`, actions `set-open` et `set-back`). Les cartes repliables de Stats et leur code (`foldable`, `folded`) sont supprimés. Fichiers modifiés : `index.html`, `style.css`, `themes.css`, `i18n.js`, `sw.js`, `js/ui.js`, `js/actions.js`, `js/historique.js`, `js/medailles.js`, `js/saisie.js`, `STRUCTURE.md`, `CHANGELOG.md`.
 - **v37 (2 déc. 2026)** : médailles. Nouvelle carte « Médailles » dans l'onglet Stats (`#medals-card`, `data-ord="medailles"`, hors filtres) : ~135 médailles en familles à paliers progressifs (flèches, séances, jours, semaines d'affilée, séries dans le bleu/rouge/jaune, volée à X %, moyenne de séance, records battus, distances, concours, défis…), niveaux bronze à diamant selon la place du palier. Elles ne sont jamais enregistrées : `js/medailles.js` les recalcule depuis les séances, les volumes et `KEYS.contests` (donc rétroactives). Seule la liste des médailles déjà annoncées est gardée (`carnet_tir_medailles_vues`) : toast « Nouvelle médaille » en fin de séance (`finishSession`) ou à l'ouverture des Stats ; au tout premier passage, un seul toast récapitulatif. Fichiers touchés : `js/medailles.js` (nouveau), `js/stats.js` (`renderMedals()` dans `renderStats`), `js/saisie.js` (`medalCheck()`), `js/ordre.js` (libellé), `index.html`, `style.css`, `sw.js`. Aussi en v37 : quarantaine des séances. `loadSessions()` et `loadUnfinished()` (`js/core.js`) ne perdent plus une séance rejetée par `isValidSession` ni un stockage JSON illisible : copie dans `KEYS.rejected` (`carnet_tir_rejetees`, 50 entrées au plus) via `quarantine()`, avec un message. Réglages > Sauvegarde : ligne « N séances ignorées » (visible seulement s'il y en a) avec Exporter (fichier JSON `{ app, rejected }`) et Vider (`renderRejected`, `exportRejected`, `clearRejected` dans `js/sauvegarde.js`, appelés par `renderCopies()` ; boutons liés par `onclick`, sans passer par la table d'actions). L'effacement total vide aussi cette liste. Le blason « 120 cm » devient 122 cm (taille réelle) : `fixTarget()` et `migrateTargets()` dans `js/core.js` convertissent séances, sauvegardes, copies, modèles et dernière configuration au chargement. Fichiers modifiés : `index.html`, `js/core.js`, `js/sauvegarde.js`, `js/actions.js` (APP_VERSION), `sw.js`, `STRUCTURE.md`, `CHANGELOG.md`.
 - **v36 (28 nov. 2026)** : la mire de la cible (`renderPending`, `js/saisie.js`) montre, en plus de la croix, un cercle fin au diamètre réel de la flèche (`face().arrowU`, fiche de réglage) à la place de l'ancien cercle en pointillés ; la loupe affiche le même cercle à son échelle (`.lp-c`, `js/outils.js`, `style.css`). Sans diamètre de flèche, aucun cercle. Fichiers modifiés : `js/saisie.js`, `js/outils.js`, `style.css`, `js/actions.js`, `sw.js`.
 - **v35 (13 nov. 2026)** : bandeau « Nouvelle version disponible » (`#update-banner`, affiché par `controllerchange` dans `main.js` si l'appli avait déjà un service worker ; recherche de mise à jour au retour au premier plan ; bouton `reload-app`). Nouvelles icônes des onglets (`tab-saisie`, `tab-stats`, `tab-histo`, `tab-reglages` dans `ICONS`, `core.js`). Stats : carte Objectif repliée par défaut, lignes repliables plus nettes. Traduction anglaise des textes des volumes, du mode simple, du bandeau et du thème Épuré (`i18n.js`). Fichiers modifiés : `index.html`, `themes.css`, `i18n.js`, `js/main.js`, `js/core.js`, `js/actions.js`, `sw.js`.
@@ -54,10 +55,11 @@ Les fichiers de `js/` sont des scripts classiques : ils partagent leurs variable
 - **v28** : cache `carnet-tir-cible-v28` (numéro affiché resté à v27). Contenu à compléter : je n'ai pas le détail de cette version.
 - v24 à v27 : voir « Données ajoutées » plus bas.
 
-## Interface (v29)
+## Interface (depuis v38)
 - Une explication longue se marque `class="muted hint"` : elle est masquée et un bouton « i » apparaît à côté du titre de la carte (`ui.js`, automatique).
-- Stats : toutes les cartes (sauf Évolution et Objectif, `data-fold="open"`) sont repliées au départ ; on touche le titre pour déplier.
-- Réglages : chaque carte est un `<details class="card chev set-sec" name="set">` (un seul ouvert à la fois). Historique : séances et calendrier en `<details>`.
+- Stats : sous-onglets ; pour placer un bloc dans une section, lui donner `data-grp="resume"` (ou `records`, `cibles`, `suivi`, `medailles` ; plusieurs possibles, séparés par une espace).
+- Réglages : une ligne du menu `#set-home` (`data-action="set-open" data-s="…"`) par page `<div class="card set-sec" data-set="…">`. Les pages et lignes avancées portent `adv`.
+- Historique : cartes de séance à plat ; le calendrier s'affiche avec la bascule Liste / Calendrier.
 
 ## Pour les tests (dossier `dev/`, ne pas mettre en ligne)
 `dev/build_test.py` assemble une page de test, puis `node dev/<test>.js` (jsdom et fake-indexeddb à installer avec `npm i`).

@@ -168,9 +168,6 @@ nav.tabs button[aria-current=page]{color:var(--ink);font-weight:800;box-shadow:i
 .notice.win{background:var(--gold);color:#1a1500;border-color:transparent;font-weight:700}
 details.card>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px}
 details.card>summary::-webkit-details-marker{display:none}
-details.adv{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
-details.adv>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-details.adv[open]>summary{margin-bottom:10px}
 details.card[open]>summary{margin-bottom:12px}
 textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--soft);color:var(--ink);font:inherit;resize:vertical}
 .fields{display:grid;gap:10px}
@@ -329,20 +326,11 @@ tr.trial .sc{filter:grayscale(.85)}
 #shoot-main.quick .pendingbar{height:40px;min-height:40px;margin-bottom:2px}
 
 /* ===== Sections dépliables, bouton « i », séances réduites ===== */
-details.chev>summary::after,.card.foldable .fold-title::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
-details.chev[open]>summary::after,.card.foldable:not(.folded) .fold-title::after{transform:rotate(-135deg) translate(-2px,-2px)}
-details.set-sec>summary{min-height:44px}
-details.set-sec>summary h2{margin:0}
-.card.foldable .fold-title{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}
-.card.foldable.folded>:not(.fold-head):not(.ord-bar){display:none}
-.card.foldable.folded .fold-head,.card.foldable.folded .fold-title{margin-bottom:0!important}
 .info-btn{position:relative;flex:none;width:22px;height:22px;margin-left:2px;padding:0;border-radius:50%;border:1.5px solid var(--muted);background:transparent;color:var(--muted);font:italic 700 13px/1 Georgia,"Times New Roman",serif;cursor:pointer;vertical-align:middle}
 .info-btn::before{content:"i"}
 .info-btn::after{content:"";position:absolute;inset:-11px}
 .info-btn[aria-expanded=true]{background:var(--muted);color:var(--card)}
 .card:not(.hints-on) .hint{display:none}
-details.hitem{display:block;padding:0}
-details.hitem>summary,details.hitem[open]>summary{margin-bottom:0;padding:12px 14px;min-height:60px;gap:10px;justify-content:flex-start}
 .h-main{flex:1;min-width:0}
 .h-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .h-date{font-size:13px}
@@ -361,7 +349,29 @@ details.hitem>summary,details.hitem[open]>summary{margin-bottom:0;padding:12px 1
 .medal.lock .rk{opacity:.7}
 .medal .progress{height:5px;margin:6px 0 3px}
 .medal.new .medal-ic{box-shadow:0 0 0 3px var(--mc)}
-details.medal-fam{border-top:1px solid var(--line)}
-details.medal-fam>summary{display:flex;justify-content:space-between;gap:8px;padding:12px 0;font-weight:650;cursor:pointer;list-style:none}
-details.medal-fam>summary::-webkit-details-marker{display:none}
-details.medal-fam[open]>summary{padding-bottom:4px}
+
+/* ===== v38 : plus de tiroirs ===== */
+.subtabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:0 -2px;scrollbar-width:none}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs button{flex:none;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.subtabs button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.sub-off{display:none!important}
+#tab-data .set-sec{display:none}
+#tab-data .set-sec.open{display:block}
+#tab-data.in-page #set-home{display:none}
+.set-back{margin-bottom:8px}
+.menu{padding:0 14px}
+.menu-row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:600;text-align:left;cursor:pointer}
+.menu-row:last-child{border-bottom:0}
+.menu-row span{display:grid;gap:2px}
+.menu-row small{font-size:13px;font-weight:500;color:var(--muted)}
+.menu-row i{font-style:normal;font-size:22px;color:var(--muted)}
+.hitem.flat{display:block;padding:0}
+.h-sum{padding:12px 14px 8px}
+.hitem.flat .h-body{border-top:0;padding-top:0}
+.medal-fam{border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
+.mf-head{display:flex;justify-content:space-between;gap:8px;padding:8px 0;font-weight:650}
+.sub-title{margin:0 0 8px;font-weight:700}
+.adv-block{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.opts .row{flex-wrap:wrap}
+

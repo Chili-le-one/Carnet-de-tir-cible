@@ -8,6 +8,17 @@ Les dates sont celles de la mise à disposition des fichiers.
 
 ---
 
+## v38 — 7 décembre 2026
+*Refonte de la disposition : plus aucun tiroir qui se déplie. Fichiers modifiés : `index.html`, `style.css`, `themes.css`, `i18n.js`, `sw.js`, `STRUCTURE.md`, `CHANGELOG.md`, `js/ui.js`, `js/actions.js`, `js/historique.js`, `js/medailles.js`, `js/saisie.js`.*
+- **Stats** : une section à la fois grâce à des sous-onglets en haut (Résumé, Records, Cibles, Suivi, Médailles). Les filtres (distance, blason, arc) restent visibles en haut des trois premiers.
+- **Historique** : bascule Liste / Calendrier ; chaque séance est une carte ouverte (plus de « Tout réduire / Tout déplier »).
+- **Réglages** : un menu en liste (ligne + flèche) ; chaque ligne ouvre une page complète avec un bouton « ‹ Réglages ». Le mode simple masque toujours les lignes avancées.
+- **Saisie** : « Saisie rapide » et « Terminer » visibles directement ; notes de séance toujours ouvertes.
+- Médailles : familles affichées à plat. « Replacer sur la cible » et « Enregistrer comme modèle » sans tiroir.
+- Inchangés : blasons et couleurs, saisie, données, sauvegardes.
+
+---
+
 ## v37 — 2 décembre 2026
 *Nouveau fichier : `js/medailles.js`. Fichiers modifiés : `index.html`, `style.css`, `sw.js`, `STRUCTURE.md`, `CHANGELOG.md`, `js/core.js`, `js/sauvegarde.js`, `js/stats.js`, `js/saisie.js`, `js/ordre.js`, `js/actions.js` (numéro de version).*
 

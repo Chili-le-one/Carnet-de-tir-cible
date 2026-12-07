@@ -40,7 +40,7 @@
       <div class="card" data-ord="statut">
         <div class="row between">
           <div class="row"><span class="chip" id="chip-dist"></span><span class="chip" id="chip-target"></span><span class="chip" id="chip-ends"></span></div>
-          <details class="opts"><summary>Options ⋯</summary><div class="row"><button class="btn sm" id="btn-quick" data-action="quick-toggle">Saisie rapide</button><button class="btn sm" id="btn-finish" data-action="finish-early"><span data-i="flag"></span>Terminer</button></div></details>
+          <div class="opts"><div class="row"><button class="btn sm" id="btn-quick" data-action="quick-toggle">Saisie rapide</button><button class="btn sm" id="btn-finish" data-action="finish-early"><span data-i="flag"></span>Terminer</button></div></div>
         </div>
         <div class="total"><span class="big" id="s-total">0</span><span class="muted" id="s-max"></span></div>
         <div id="s-proj" class="muted" style="font-size:14px;font-weight:650" hidden></div>
@@ -121,8 +121,8 @@
       </div>
       </div>
 
-      <details id="notes-card" class="card" data-ord="notes">
-        <summary><h3>Notes de la séance</h3><span id="notes-hint" class="muted" style="font-size:13px"></span></summary>
+      <div id="notes-card" class="card" data-ord="notes">
+        <div class="row between"><h3>Notes de la séance</h3><span id="notes-hint" class="muted" style="font-size:13px"></span></div>
         <div class="fields">
           <div class="two">
             <label>Conditions
@@ -140,7 +140,7 @@
           </div>
           <label>Réglages, remarques<textarea id="n-text" rows="3" placeholder="Fenêtre, viseur, repère, point faible…"></textarea></label>
         </div>
-      </details>
+      </div>
 
       <div class="card" data-ord="feuille">
         <h3 style="margin-bottom:8px">Feuille de marque</h3>
@@ -156,79 +156,89 @@
 
   <!-- ============ STATISTIQUES ============ -->
   <section id="tab-stats" hidden>
-    <details class="card ord-fixed chev">
-      <summary><h3>Filtrer l'analyse</h3></summary>
-      <div class="filters" style="margin-top:8px">
+    <div class="subtabs" id="stats-subs" role="group" aria-label="Sections des statistiques">
+      <button data-action="stats-sub" data-s="resume" aria-pressed="true">Résumé</button>
+      <button data-action="stats-sub" data-s="records" aria-pressed="false">Records</button>
+      <button data-action="stats-sub" data-s="cibles" aria-pressed="false">Cibles</button>
+      <button data-action="stats-sub" data-s="suivi" aria-pressed="false">Suivi</button>
+      <button data-action="stats-sub" data-s="medailles" aria-pressed="false">Médailles</button>
+    </div>
+    <div class="card ord-fixed" data-grp="resume records cibles">
+      <div class="filters">
         <label>Distance<select id="f-dist"></select></label>
         <label>Blason<select id="f-target"></select></label>
         <label id="f-bow-wrap" style="grid-column:1/-1" hidden>Arc<select id="f-bow"></select></label>
       </div>
-    </details>
+    </div>
     <div id="stats-empty" class="card empty ord-fixed" hidden>
       <h2>Pas encore de statistiques</h2>
       <p>Terminez une séance pour voir votre progression, la répartition de vos flèches et la carte de vos impacts.</p>
     </div>
     <div id="stats-body" hidden>
-      <div class="kpis" id="kpis" data-ord="kpis"></div>
-      <div class="card" id="goal-card" data-ord="objectif"></div>
-      <div class="card" data-ord="evolution" data-fold="open">
+      <div class="kpis" id="kpis" data-ord="kpis" data-grp="resume"></div>
+      <div class="card" id="goal-card" data-ord="objectif" data-grp="resume"></div>
+      <div class="card" data-ord="evolution" data-grp="resume">
         <h3 id="evo-title">Évolution</h3>
         <p class="muted hint" id="evo-note" style="margin:2px 0 8px;font-size:13px"></p>
         <div id="evo-chart"></div>
         <div id="evo-gear"></div>
       </div>
-      <div class="card" id="regularity-card" data-ord="regularite" hidden></div>
-      <div class="card" id="nums-card" data-ord="numeros" hidden></div>
-      <div class="card" id="periods-card" data-ord="periodes"></div>
-      <div class="card" data-ord="repartition">
+      <div class="card" id="regularity-card" data-ord="regularite" data-grp="suivi" hidden></div>
+      <div class="card" id="nums-card" data-ord="numeros" data-grp="cibles" hidden></div>
+      <div class="card" id="periods-card" data-ord="periodes" data-grp="suivi"></div>
+      <div class="card" data-ord="repartition" data-grp="cibles">
         <h3>Répartition des flèches</h3>
         <div id="dist-bars"></div>
       </div>
-      <div class="card" data-ord="carte">
+      <div class="card" data-ord="carte" data-grp="cibles">
         <h3>Carte des impacts</h3>
         <div id="map-box"></div>
       </div>
-      <div class="card" id="ends-card" data-ord="volees" hidden></div>
-      <div class="card" data-ord="records">
+      <div class="card" id="ends-card" data-ord="volees" data-grp="cibles" hidden></div>
+      <div class="card" data-ord="records" data-grp="records">
         <h3 style="margin-bottom:4px">Records par format</h3>
         <div id="records"></div>
       </div>
     </div>
-    <div id="month-card" class="card" data-ord="mois" hidden></div>
-    <div id="medals-card" class="card" data-ord="medailles"></div>
-    <div id="volume-card" class="card" data-ord="volume" hidden></div>
+    <div id="month-card" class="card" data-ord="mois" data-grp="suivi" hidden></div>
+    <div id="medals-card" class="card" data-ord="medailles" data-grp="medailles"></div>
+    <div id="volume-card" class="card" data-ord="volume" data-grp="suivi" hidden></div>
   </section>
 
   <!-- ============ HISTORIQUE ============ -->
   <section id="tab-history" hidden>
     <button class="btn" style="margin-bottom:10px" data-action="contest-open"><span data-i="flag"></span>Saisir un score de concours</button>
-    <details class="card chev" id="cal-details">
-      <summary><h3>Calendrier d'assiduité</h3></summary>
-      <div id="cal-card"></div>
-    </details>
-    <div id="hist-tools" class="row between" style="margin:4px 2px 8px" hidden>
-      <h3>Séances</h3>
-      <span class="row"><button class="btn sm" data-action="hist-fold" data-open="0">Tout réduire</button><button class="btn sm" data-action="hist-fold" data-open="1">Tout déplier</button></span>
+    <div class="seg" id="hist-seg" role="group" aria-label="Affichage">
+      <button data-action="hist-view" data-v="list" aria-pressed="true">Liste</button>
+      <button data-action="hist-view" data-v="cal" aria-pressed="false">Calendrier</button>
     </div>
-    <div id="history-list"></div>
+    <div class="card" id="cal-details" hidden>
+      <h3>Calendrier d'assiduité</h3>
+      <div id="cal-card"></div>
+    </div>
+        <div id="history-list"></div>
   </section>
 
   <!-- ============ RÉGLAGES ============ -->
   <section id="tab-data" hidden>
+    <div id="set-home">
     <div class="row between" style="margin-bottom:8px"><span class="muted" style="font-size:14px">Mode simple : réglages avancés masqués</span><button class="btn sm" id="btn-adv" data-action="adv-toggle">Tout afficher</button></div>
     <script>try{if(localStorage.getItem("carnet_tir_avances")==="1"){document.getElementById("tab-data").classList.add("show-adv");document.getElementById("btn-adv").textContent="Mode simple";}}catch(e){}</script>
-    <details class="card chev set-sec" name="set">
-      <summary><h2>Profil de tir</h2></summary>
+    <div class="card menu"><button class="menu-row" data-action="set-open" data-s="profil"><span>Profil de tir<small>Archer, arc, type d'arc</small></span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="prefs"><span>Préférences<small>Thème, langue, minuteur, loupe</small></span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="fiches"><span>Fiches de réglage</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="materiel"><span>Journal du matériel</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="modeles"><span>Modèles de séance</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="dispo"><span>Disposition</span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="sauvegarde"><span>Sauvegarde<small>Export, import, copies</small></span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="appli"><span>Application</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="zone"><span>Zone sensible</span><i aria-hidden="true">›</i></button></div></div>
+    <div class="card set-sec" data-set="profil">
+      <div class="set-back"><button class="btn sm" data-action="set-back">‹ Réglages</button></div>
+      <h2>Profil de tir</h2>
       <div class="fields">
         <label>Archer<input id="pf-name" autocomplete="name" placeholder="Votre nom"></label>
         <label>Arc<input id="pf-bow" autocomplete="off" placeholder="ex. Hoyt Formula, 38 lb"></label>
         <label>Type d'arc<select id="pf-type"><option value="">Non précisé</option><option value="Arc classique">Arc classique</option><option value="Arc à poulies">Arc à poulies</option><option value="Arc nu (barebow)">Arc nu (barebow)</option><option value="Longbow">Longbow</option><option value="Arc droit / traditionnel">Arc droit / traditionnel</option><option value="Autre">Autre</option></select></label>
       </div>
       <p class="muted hint" style="margin:10px 0 0;font-size:13px">Ces informations sont enregistrées avec chaque nouvelle séance.</p>
-    </details>
+    </div>
 
-    <details class="card chev set-sec" name="set">
-      <summary><h2>Préférences</h2></summary>
+    <div class="card set-sec" data-set="prefs">
+      <div class="set-back"><button class="btn sm" data-action="set-back">‹ Réglages</button></div>
+      <h2>Préférences</h2>
       <div class="fields">
         <label class="check"><input type="checkbox" id="pref-wake">Garder l'écran allumé pendant une séance</label>
         <label class="check"><input type="checkbox" id="pref-loupe">Loupe sur la cible (zoom pendant la visée)</label>
@@ -255,17 +265,19 @@
           </select>
         </label>
       </div>
-    </details>
+    </div>
 
-    <details class="card chev set-sec adv" name="set">
-      <summary><h2>Fiches de réglage</h2></summary>
+    <div class="card set-sec adv" data-set="fiches">
+      <div class="set-back"><button class="btn sm" data-action="set-back">‹ Réglages</button></div>
+      <h2>Fiches de réglage</h2>
       <p class="muted hint" style="margin-top:0;font-size:13px">Une fiche par arc, avec des variantes datées (diamètre des flèches, poids, hauteur de corde…). La variante choisie est liée à chaque séance ; le diamètre des flèches sert à la règle de la ligne en mode Cible.</p>
       <div id="sheet-list"></div>
       <button class="btn" style="margin-top:8px" data-action="sheet-new"><span data-i="plus"></span>Nouvelle fiche (arc)</button>
-    </details>
+    </div>
 
-    <details class="card chev set-sec adv" name="set">
-      <summary><h2>Journal du matériel</h2></summary>
+    <div class="card set-sec adv" data-set="materiel">
+      <div class="set-back"><button class="btn sm" data-action="set-back">‹ Réglages</button></div>
+      <h2>Journal du matériel</h2>
       <p class="muted hint" style="margin-top:0;font-size:13px">Notez un changement (flèches, corde, repose-flèche…) : il apparaît sur la courbe d'évolution des statistiques.</p>
       <div class="fields">
         <div class="two">
@@ -275,27 +287,30 @@
         <button class="btn" data-action="gear-add"><span data-i="plus"></span>Ajouter</button>
       </div>
       <div id="gear-list" style="margin-top:8px"></div>
-    </details>
+    </div>
 
-    <details class="card chev set-sec adv" name="set">
-      <summary><h2>Modèles de séance</h2></summary>
+    <div class="card set-sec adv" data-set="modeles">
+      <div class="set-back"><button class="btn sm" data-action="set-back">‹ Réglages</button></div>
+      <h2>Modèles de séance</h2>
       <p class="muted hint" style="margin-top:0;font-size:13px">Dans « Nouvelle séance », un modèle se lance d'un seul toucher. Pour en créer ou en modifier un, réglez la séance puis « Enregistrer comme modèle » (même nom : le modèle est remplacé).</p>
       <div id="tpl-list"></div>
       <button class="btn sm" style="margin-top:8px" data-action="tpl-reset">Rétablir les modèles de départ</button>
-    </details>
+    </div>
 
-    <details class="card chev set-sec adv" name="set">
-      <summary><h2>Disposition</h2></summary>
+    <div class="card set-sec adv" data-set="dispo">
+      <div class="set-back"><button class="btn sm" data-action="set-back">‹ Réglages</button></div>
+      <h2>Disposition</h2>
       <p class="muted hint" style="margin-top:0">Choisissez l'ordre des fenêtres de chaque page avec les flèches ↑ ↓.</p>
       <div class="grid2">
         <button class="btn" data-action="ord-start" data-tab="shoot"><span data-i="grid"></span>Page Saisie</button>
         <button class="btn" data-action="ord-start" data-tab="stats"><span data-i="chart"></span>Page Stats</button>
       </div>
       <button class="btn big" style="margin-top:10px" data-action="ord-reset">Rétablir l'ordre par défaut</button>
-    </details>
+    </div>
 
-    <details class="card chev set-sec" name="set">
-      <summary><h2>Sauvegarde</h2></summary>
+    <div class="card set-sec" data-set="sauvegarde">
+      <div class="set-back"><button class="btn sm" data-action="set-back">‹ Réglages</button></div>
+      <h2>Sauvegarde</h2>
       <p class="muted" style="margin-top:0">Vos séances sont enregistrées uniquement sur cet appareil. <span id="backup-status"></span></p>
       <div class="grid2">
         <button class="btn primary big" data-action="share-backup"><span data-i="upload"></span>Sauvegarder</button>
@@ -310,8 +325,8 @@
           <button class="btn danger" id="rejected-clear"><span data-i="trash"></span>Vider</button>
         </div>
       </div>
-      <details class="adv">
-        <summary>Options avancées</summary>
+      <div class="adv adv-block">
+        <p class="sub-title">Options avancées</p>
         <div class="fields">
         <label>Rappel de sauvegarde
           <select id="pref-backup">
@@ -335,11 +350,12 @@
           <p id="import-status" role="status" style="margin:0;font-weight:650" hidden></p>
           <button class="btn danger" data-action="copies-clear"><span data-i="trash"></span>Supprimer les copies automatiques</button>
         </div>
-      </details>
-    </details>
+      </div>
+    </div>
 
-    <details class="card chev set-sec" name="set">
-      <summary><h2>Application</h2></summary>
+    <div class="card set-sec" data-set="appli">
+      <div class="set-back"><button class="btn sm" data-action="set-back">‹ Réglages</button></div>
+      <h2>Application</h2>
       <p id="pwa-status" class="muted" style="margin-top:0">Hors ligne : se prépare au premier chargement en ligne.</p>
       <button class="btn primary big" id="btn-install" data-action="install"><span data-i="download"></span>Installer l'application</button>
       <p id="install-help" class="muted" style="margin:10px 0 0;font-size:13px">Android (Chrome) : menu ⋮ puis « Installer l'application ». iPhone (Safari) : Partager puis « Sur l'écran d'accueil ».</p>
@@ -347,13 +363,14 @@
       <button class="btn big" style="margin-top:12px" data-action="qr-open"><span data-i="grid"></span>QR code de l'application</button>
       <button class="btn big" style="margin-top:12px" data-action="refresh-app"><span data-i="undo"></span>Mettre à jour l'application</button>
       <p class="muted" style="margin:8px 0 0;font-size:13px">Version <b id="app-version"></b> · vos séances ne sont pas effacées par la mise à jour.</p>
-    </details>
+    </div>
 
-    <details class="card chev set-sec adv" name="set">
-      <summary><h2>Zone sensible</h2></summary>
+    <div class="card set-sec adv" data-set="zone">
+      <div class="set-back"><button class="btn sm" data-action="set-back">‹ Réglages</button></div>
+      <h2>Zone sensible</h2>
       <p class="muted" style="margin-top:0">Efface toutes les séances de cet appareil. Cette action est définitive.</p>
       <button class="btn danger" data-action="reset"><span data-i="trash"></span>Tout supprimer</button>
-    </details>
+    </div>
   </section>
 
 </main>
@@ -468,13 +485,13 @@
     <label>Volées d'essai (non comptées)
       <input id="cfg-trial" type="number" inputmode="numeric" min="0" max="10" value="0">
     </label>
-    <details class="adv">
-      <summary>Enregistrer comme modèle</summary>
+    <div class="adv adv-block">
+      <p class="sub-title">Enregistrer comme modèle</p>
       <div class="fields">
         <label>Nom du modèle<input id="tpl-name" maxlength="30" autocomplete="off" placeholder="ex. Mon entraînement du mardi"></label>
         <button class="btn" data-action="tpl-save"><span data-i="check"></span>Enregistrer comme modèle</button>
       </div>
-    </details>
+    </div>
     <button class="btn primary big" data-action="start"><span data-i="check"></span>Démarrer la séance</button>
   </div>
 </dialog>
