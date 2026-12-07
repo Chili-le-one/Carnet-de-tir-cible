@@ -178,6 +178,6 @@ function renderMedals() {
     ${next.length ? `<p style="margin:14px 0 2px;font-weight:650">Les prochaines</p>${next.map(medalRow).join('')}` : ''}
     <div style="margin-top:10px">${fams.map(f => {
       const items = list.filter(x => x.fam === f.id);
-      return `<details class="medal-fam"><summary><span>${f.icon} ${f.title}</span><span class="muted">${items.filter(medalDone).length} / ${items.length}</span></summary>${items.map(medalRow).join('')}</details>`;
+      return `<div class="medal-fam"><div class="mf-head"><span>${f.icon} ${f.title}</span><span class="muted">${items.filter(medalDone).length} / ${items.length}</span></div>${items.map(medalRow).join('')}</div>`;
     }).join('')}</div>`;
 }

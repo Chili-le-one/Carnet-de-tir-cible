@@ -11,9 +11,10 @@ function switchTab(tab) {
   $$('nav.tabs button').forEach(b => {
     if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
-  if (tab === 'stats') renderStats();
+  if (tab === 'stats') { renderStats(); statsSub(); }
   if (tab === 'history') renderHistory();
-  if (tab === 'data') renderSettings();
+  if (tab === 'data') { renderSettings(); setOpen(null); }
+  if (tab === 'history') histView();
   window.scrollTo({ top: 0 });
 }
 function setMode(m) {
@@ -25,7 +26,7 @@ function setMode(m) {
 
 /* ---------- Actions (délégation d'événements) ---------- */
 
-const APP_VERSION = 'v37 · 3 dec. 2026';
+const APP_VERSION = 'v38 · 7 déc. 2026';
 let deferredInstall = null;
 
 const actions = {
@@ -39,7 +40,10 @@ const actions = {
   'timer-hide': () => { store.set(KEYS.prefs, Object.assign({}, getPrefs(), { timer: false })); timerRender(); toast('Minuteur masqué : réaffichez-le dans Réglages ou en mode Disposition.'); },
   'timer-toggle': () => timerToggle(),
   'timer-reset': () => timerReset(),
-  'hist-fold': d => Array.from($$('#history-list details')).forEach(el => { el.open = d.open === '1'; }),
+  'stats-sub': d => { statsSub(d.s); window.scrollTo({ top: 0 }); },
+  'hist-view': d => histView(d.v),
+  'set-open': d => setOpen(d.s),
+  'set-back': () => setOpen(null),
   'contest-open': () => contestOpen(),
   'contest-edit': d => contestOpen(d.id),
   'ct-mode': d => { ct.mode = d.m; ctRender(); },

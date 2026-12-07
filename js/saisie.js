@@ -403,11 +403,11 @@ function openEdit(e, i) {
     <div class="keypad">${keys}</div>
     ${s.config.trackNums ? `<div class="lbl">N° de la flèche<div class="numrow" id="edit-nums">${[...new Set([...numList(s), ...(a.n ? [a.n] : [])])].sort((p, q) => p - q).map(k => `<button class="numb${a.n === k ? ' on' : ''}" data-action="edit-num" data-n="${k}" aria-pressed="${a.n === k}">${k}</button>`).join('')}</div></div>` : ''}
     ${a.x != null ? '<p class="muted" style="margin:0;font-size:13px">Si la nouvelle valeur ne correspond plus à la position de l\'impact, cette position est retirée.</p>' : ''}
-    <details>
-      <summary class="btn">Replacer sur la cible</summary>
+    <div>
+      <p style="margin:0;font-weight:650">Replacer sur la cible</p>
       <div class="target-wrap" style="margin-top:12px"><svg id="svg-edit" class="map" style="touch-action:none" role="img" aria-label="Cible : touchez pour replacer l'impact"></svg></div>
       <p class="muted" style="margin:8px 0 0;font-size:13px">Posez le doigt, glissez, relâchez pour valider.</p>
-    </details>`;
+    </div>`;
 
   const svg = $('#svg-edit');
   drawFace(svg, f);
