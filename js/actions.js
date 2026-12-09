@@ -26,7 +26,7 @@ function setMode(m) {
 
 /* ---------- Actions (délégation d'événements) ---------- */
 
-const APP_VERSION = 'v38 · 7 déc. 2026';
+const APP_VERSION = 'v39 · 9 déc. 2026';
 let deferredInstall = null;
 
 const actions = {
@@ -42,6 +42,7 @@ const actions = {
   'timer-reset': () => timerReset(),
   'stats-sub': d => { statsSub(d.s); window.scrollTo({ top: 0 }); },
   'hist-view': d => histView(d.v),
+  'hist-sheet': d => histSheet(d.id),
   'set-open': d => setOpen(d.s),
   'set-back': () => setOpen(null),
   'contest-open': () => contestOpen(),

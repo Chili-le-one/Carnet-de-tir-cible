@@ -31,22 +31,35 @@ function renderHistory() {
     const st = sessionStats(s), k = fmtKey(s);
     const isBest = counts[k] > 1 && st.total === bestByFormat[k] && st.complete;
     const cname = s.contest && s.contest.name ? `<div class="row" style="margin-bottom:6px"><span class="chip">${esc(s.contest.name)}</span></div>` : '';
-    return `<div class="card hitem flat" data-id="${esc(s.id)}">
+    return `<div class="card hitem flat" data-id="${esc(s.id)}" data-action="hist-sheet" role="button" aria-label="Actions de la séance">
       <div class="h-sum">
         <div class="h-main">
-          <div class="h-line"><span class="h-score">${st.total} <small>${st.complete ? `/ ${st.max}` : `pts · ${st.count}/${st.planned} flèches`}</small></span><span class="muted h-date">${fmtDate(s.date, true)}</span></div>
+          <div class="h-line"><span class="h-score">${st.total} <small>${st.complete ? `/ ${st.max}` : `pts · ${st.count}/${st.planned} flèches`}</small></span><span class="muted h-date">${fmtDate(s.date, true)}</span><span class="h-more" aria-hidden="true">⋯</span></div>
           <div class="row h-chips"><span class="chip">${esc(s.config.distance)}</span><span class="chip">${esc(targetLabel(s.config.targetType))}</span>${isBest ? '<span class="chip gold">Meilleure</span>' : ''}${contestDays.has(dayKey(new Date(s.date))) ? '<span class="chip gold">★ Concours</span>' : ''}</div>
         </div>
       </div>
       <div class="h-body">
         ${cname}<div class="muted" style="font-size:13px">Moy. ${st.count ? st.avg.toFixed(1) : '–'} · 10 et X : ${st.tens}</div>${metaLine(s)}
-        <div class="row h-actions">
-          ${s.manual ? `<button class="btn sm" data-action="contest-edit" data-id="${esc(s.id)}">Modifier</button>` : `<button class="btn sm" data-action="open-session" data-id="${esc(s.id)}">Consulter</button>`}
-          <button class="btn sm danger" data-action="delete-session" data-id="${esc(s.id)}" aria-label="Supprimer la séance">${icon('trash')}</button>
-        </div>
       </div>
     </div>`;
   }).join('');
+}
+/* Fenêtre du bas : les actions d'une séance (toucher la carte). */
+function sheetOpen(title, items) {
+  $('#act-title').textContent = title;
+  $('#act-list').innerHTML = items.map(it =>
+    `<button class="btn act-btn${it.danger ? ' danger' : ''}" data-action="${it.action}" data-id="${esc(it.id)}">${it.icon ? icon(it.icon) : ''}<span>${esc(it.label)}</span></button>`).join('');
+  $('#act-list').onclick = () => $('#dlg-act').close();   // la fenêtre se ferme, puis l'action du bouton s'exécute
+  $('#dlg-act').showModal();
+}
+function histSheet(id) {
+  const s = app.sessions.find(x => x.id === id);
+  if (!s) return;
+  const st = sessionStats(s);
+  sheetOpen(`${fmtDate(s.date, true)} · ${st.total} pts`, [
+    s.manual ? { label: 'Modifier', action: 'contest-edit', id } : { label: 'Consulter', action: 'open-session', id },
+    { label: 'Supprimer la séance', action: 'delete-session', id, danger: true, icon: 'trash' }
+  ]);
 }
 function openSession(id) {
   const found = app.sessions.find(s => s.id === id);

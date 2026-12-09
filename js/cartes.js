@@ -140,6 +140,71 @@ const reliabNote = n => n < ELLIPSE_MIN ? `Ellipse affichée à partir de ${ELLI
   : n < RELIABLE_N ? `Estimation provisoire (${n} flèches placées) : fiable à partir de ${RELIABLE_N}.`
   : `Estimation fiable (${n} flèches placées).`;
 
+/* Densité : une échelle « chaleur » (jaune → orange → rouge → bordeaux) qui n'a rien de commun avec les couleurs du blason,
+   lui-même grisé pour l'occasion. L'image est calculée dans l'appli (canvas), sans bibliothèque. */
+const HEAT_STOPS = [[0, 255, 196, 0, .6], [.35, 255, 130, 0, .82], [.7, 222, 30, 28, .92], [1, 105, 0, 24, .96]];
+function heatColor(t) {
+  let i = 1;
+  while (i < HEAT_STOPS.length - 1 && t > HEAT_STOPS[i][0]) i++;
+  const a = HEAT_STOPS[i - 1], b = HEAT_STOPS[i], u = Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0])));
+  return a.slice(1).map((v, k) => v + (b[k + 1] - v) * u);
+}
+const heatLegend = () => 'linear-gradient(90deg,' + [0, .25, .5, .75, 1].map(t => { const c = heatColor(t); return `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${c[3].toFixed(2)})`; }).join(',') + '),#e6e6e6';
+
+/* Grille de densité (noyau gaussien) : renvoie { n, cells, max } ou null s'il n'y a rien à montrer. */
+function heatGrid(pts, pad, N) {
+  const n = pts.length;
+  if (!n) return null;
+  const cell = pad * 2 / N;
+  const mx = pts.reduce((t, p) => t + p.x, 0) / n, my = pts.reduce((t, p) => t + p.y, 0) / n;
+  const sd = Math.sqrt(pts.reduce((t, p) => t + (p.x - mx) ** 2 + (p.y - my) ** 2, 0) / (2 * n));
+  const sigma = Math.max(3.5, Math.min(11, 0.8 * sd * Math.pow(n, -1 / 6)));
+  const rad = Math.ceil(3 * sigma / cell), cells = new Float32Array(N * N);
+  pts.forEach(p => {
+    const ci = Math.floor((p.x + pad) / cell), cj = Math.floor((p.y + pad) / cell);
+    for (let j = Math.max(0, cj - rad); j <= Math.min(N - 1, cj + rad); j++) {
+      const dy = (j + .5) * cell - pad - p.y;
+      for (let i = Math.max(0, ci - rad); i <= Math.min(N - 1, ci + rad); i++) {
+        const dx = (i + .5) * cell - pad - p.x;
+        cells[j * N + i] += Math.exp(-(dx * dx + dy * dy) / (2 * sigma * sigma));
+      }
+    }
+  });
+  let max = 0;
+  for (let k = 0; k < cells.length; k++) if (cells[k] > max) max = cells[k];
+  return max > 0 ? { cells, max } : null;
+}
+
+/* Image PNG (data:) de la densité, ou null si le canvas n'est pas disponible. */
+function heatImage(pts, pad) {
+  try {
+    const N = 220, g = heatGrid(pts, pad, N);
+    if (!g) return null;
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = N;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return null;
+    const img = ctx.createImageData(N, N);
+    for (let k = 0; k < g.cells.length; k++) {
+      const t = Math.pow(g.cells[k] / g.max, .75);
+      const c = heatColor(t), fade = Math.min(1, t / .07);   // les zones sans impact restent transparentes
+      img.data[k * 4] = c[0]; img.data[k * 4 + 1] = c[1]; img.data[k * 4 + 2] = c[2]; img.data[k * 4 + 3] = Math.round(255 * c[3] * fade);
+    }
+    ctx.putImageData(img, 0, 0);
+    return cv.toDataURL('image/png');
+  } catch (e) { return null; }
+}
+
+/* Blason en nuances de gris (carte de densité) : on garde les anneaux pour se repérer, sans les couleurs. */
+const GRAY_FILL = { 1: '#f6f6f6', 2: '#f6f6f6', 3: '#bdbdbd', 4: '#bdbdbd', 5: '#dedede', 6: '#dedede', 7: '#cdcdcd', 8: '#cdcdcd', 9: '#ececec', 10: '#ececec' };
+function grayFace(svg) {
+  svg.querySelectorAll('circle').forEach(c => {
+    const r = +c.getAttribute('r'), k = 11 - r / 10;
+    if (c.getAttribute('fill') !== 'none' && GRAY_FILL[k]) { c.setAttribute('fill', GRAY_FILL[k]); c.setAttribute('stroke', '#8e8e8e'); }
+    else c.setAttribute('stroke', '#8e8e8e');
+  });
+}
+
 function renderImpactMap() {
   const box = $('#map-box');
   const sorted = [...(app.statsData || [])].sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -158,6 +223,7 @@ function renderImpactMap() {
   const view = app.mapView;
   const dists = new Set(list.map(x => x.config.distance));
   const sightBlock = (dists.size === 1 && pts.length >= 12 && list.every(x => !x.noSight)) ? sightHtml([...dists][0], bias.mx * bias.k, bias.my * bias.k) : '';
+  const heat = view === 'density' ? heatImage(pts, f.extent + 4) : null;
   const ranges = [['all', `Toutes les séances (${withPts.length})`], ['10', '10 dernières séances'], ['5', '5 dernières séances'], ['1', 'Dernière séance']];
 
   box.innerHTML = `
@@ -167,6 +233,7 @@ function renderImpactMap() {
     </div>
     <label>Période<select id="m-range">${ranges.map(([v, l]) => `<option value="${v}"${v === app.mapRange ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
     <div class="target-wrap" style="margin-top:12px"><svg id="svg-stats-map" class="map" role="img" aria-label="Carte des impacts"></svg></div>
+    ${heat ? `<div class="dens-legend" aria-hidden="true"><span>peu</span><i style="background:${heatLegend()}"></i><span>beaucoup</span></div>` : ''}
     <div class="grid2" style="margin-top:10px">
       ${biasMinis(bias)}
       <div class="mini"><dt>Impacts</dt><dd>${pts.length}</dd><div class="muted" style="font-size:12px">${count} séance${count > 1 ? 's' : ''}</div></div>
@@ -174,7 +241,7 @@ function renderImpactMap() {
     </div>
     ${sightBlock}
     <p class="muted" style="margin:10px 0 0;font-size:13px">${view === 'density'
-      ? 'Plus une zone est foncée, plus vous y avez tiré.' : 'Chaque point est une flèche.'}
+      ? (heat ? 'Plus la couleur est chaude et foncée, plus vous y avez tiré. Le blason est grisé pour mieux voir.' : 'Plus une zone est foncée, plus vous y avez tiré.') : 'Chaque point est une flèche.'}
       Point rouge : centre du groupement. Ellipse : zone où tombent environ 2 flèches sur 3 (calculée dès ${ELLIPSE_MIN} flèches).</p>
     <p class="muted" style="margin:6px 0 0;font-size:13px">Justesse : écart entre le centre du groupement et le centre de la cible. Groupement : rayon moyen des impacts autour du centre du groupement.</p>
     <p style="margin:6px 0 0;font-weight:650">${reliabNote(pts.length)}</p>`;
@@ -182,14 +249,22 @@ function renderImpactMap() {
   const svg = $('#svg-stats-map');
   drawFace(svg, f);
   const pad = f.extent + 4;
-  // Léger voile clair : la cible garde ses couleurs, les impacts ressortent
-  let h = `<rect x="${-pad}" y="${-pad}" width="${pad * 2}" height="${pad * 2}" fill="#fff" opacity=".12"/>`;
-  if (view === 'density') {
+  let h = '';
+  if (view === 'density' && heat) {
+    grayFace(svg);
+    h += `<image href="${heat}" x="${-pad}" y="${-pad}" width="${pad * 2}" height="${pad * 2}" preserveAspectRatio="none"/>`;
+    // anneaux redessinés par-dessus pour rester lisibles sous la chaleur
+    h += '<g fill="none" stroke="#000" stroke-opacity=".3" stroke-width=".4">' +
+      Array.from({ length: 11 - f.minRing }, (_, i) => `<circle r="${(i + 1) * 10}"/>`).join('') + '<circle r="5"/></g>';
+  } else if (view === 'density') {
+    // Secours (pas de canvas) : ancien rendu en taches floues
+    h += `<rect x="${-pad}" y="${-pad}" width="${pad * 2}" height="${pad * 2}" fill="#fff" opacity=".12"/>`;
     const op = Math.max(.08, Math.min(.55, 8 / Math.pow(pts.length, .8)));
     h += '<defs><filter id="blur-density" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>' +
       '<g filter="url(#blur-density)">' +
       pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="8" fill="#6d0fb8" opacity="${op.toFixed(3)}"/>`).join('') + '</g>';
   } else {
+    h += `<rect x="${-pad}" y="${-pad}" width="${pad * 2}" height="${pad * 2}" fill="#fff" opacity=".12"/>`;
     h += pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="1.5" fill="#0b2f5e" stroke="#fff" stroke-width=".35" opacity=".8"/>`).join('');
   }
   if (pts.length >= ELLIPSE_MIN) {
