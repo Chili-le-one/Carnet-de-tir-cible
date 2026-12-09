@@ -8,6 +8,19 @@ Les dates sont celles de la mise à disposition des fichiers.
 
 ---
 
+## v39 — 9 décembre 2026
+*Fichiers modifiés : `index.html`, `style.css`, `i18n.js`, `sw.js`, `STRUCTURE.md`, `CHANGELOG.md`, `js/cartes.js`, `js/historique.js`, `js/actions.js`.*
+
+### Modifications
+- **Carte des impacts, vue Densité** (Stats → Cibles) : bien plus lisible, quel que soit le thème. Le blason est affiché en nuances de gris (les anneaux restent tracés), et la densité utilise une échelle de chaleur qui n'a rien de commun avec les couleurs du blason : jaune, orange, rouge, puis bordeaux là où vous tirez le plus. Les zones sans impact restent transparentes. Une légende « peu → beaucoup » est ajoutée sous la carte. Le point rouge et l'ellipse sont inchangés. La vue Points garde le blason en couleurs.
+- **Historique : fenêtre du bas.** Toucher une séance ouvre un panneau qui monte du bas de l'écran avec ses actions (Consulter ou Modifier pour un concours saisi par son score final, Supprimer la séance, Annuler). Les boutons ne sont plus dans la carte ; un « ⋯ » à droite indique qu'elle est touchable. La suppression demande toujours confirmation.
+
+### À noter
+- Les fenêtres du bas ne sont utilisées que dans l'Historique pour l'instant ; `sheetOpen(titre, actions)` (`js/historique.js`) permet de les employer ailleurs.
+- Textes anglais ajoutés pour la carte et la fenêtre ; « Modifier » est aussi traduit (« Edit »).
+
+---
+
 ## v38 — 7 décembre 2026
 *Refonte de la disposition : plus aucun tiroir qui se déplie. Fichiers modifiés : `index.html`, `style.css`, `themes.css`, `i18n.js`, `sw.js`, `STRUCTURE.md`, `CHANGELOG.md`, `js/ui.js`, `js/actions.js`, `js/historique.js`, `js/medailles.js`, `js/saisie.js`.*
 - **Stats** : une section à la fois grâce à des sous-onglets en haut (Résumé, Records, Cibles, Suivi, Médailles). Les filtres (distance, blason, arc) restent visibles en haut des trois premiers.

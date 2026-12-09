@@ -182,6 +182,7 @@
     "Pas encore de statistiques": "No statistics yet", "Pensez à sauvegarder vos séances": "Remember to back up your sessions",
     "Plus tard": "Later", "Période": "Period",
     "Plus une zone est foncée, plus vous y avez tiré.": "The darker an area, the more you shot there.",
+    "Plus la couleur est chaude et foncée, plus vous y avez tiré.": "The warmer and darker the colour, the more you shot there.", "Le blason est grisé pour mieux voir.": "The target is greyed out for clarity.", "peu": "few", "beaucoup": "many", "Modifier": "Edit", "Actions de la séance": "Session actions",
     "Point rouge : position moyenne.": "Red dot: average position.",
     "Ellipse : zone où tombent environ 2 flèches sur 3.": "Ellipse: area where about 2 arrows out of 3 land.",
     "Points": "Points", "Points moyens de chaque volée": "Average points of each end",
