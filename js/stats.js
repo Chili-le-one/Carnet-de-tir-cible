@@ -407,6 +407,7 @@ function renderStats() {
     <div class="kpi"><b>${arrowsN ? Math.round(tens / arrowsN * 100) : 0}%</b><span>de 10 et X</span></div>
     <div class="kpi"><b>${data.length}</b><span>séance${data.length > 1 ? 's' : ''} · ${arrowsN} flèches</span></div>`;
 
+  renderGraphs(data);
   renderGoal(data);
   renderRecords(data);
   app.statsData = data;

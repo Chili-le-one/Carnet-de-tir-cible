@@ -127,10 +127,10 @@ function medalMetrics() {
 function medalList(m) {
   const list = [];
   MEDAL_FAMS.forEach(f => f.tiers.forEach(([goal, name], i) => list.push({
-    id: f.id + '-' + goal, fam: f.id, name, goal, val: m[f.metric] || 0, rank: Math.min(4, Math.floor(i * 5 / f.tiers.length)),
-    desc: f.desc.replace('{g}', goal), dec: !!f.dec, unit: f.unit, icon: f.icon
+    id: f.id + '-' + goal, fam: f.id, name: t(name), goal, val: m[f.metric] || 0, rank: Math.min(4, Math.floor(i * 5 / f.tiers.length)),
+    desc: t(f.desc).replace('{g}', goal), dec: !!f.dec, unit: t(f.unit), icon: f.icon
   })));
-  MEDAL_SINGLES.forEach(s => list.push({ id: 'defi-' + s.metric, fam: 'defis', name: s.name, goal: 1, val: m[s.metric] ? 1 : 0, rank: 2, desc: s.desc, dec: false, unit: '', icon: '⭐' }));
+  MEDAL_SINGLES.forEach(s => list.push({ id: 'defi-' + s.metric, fam: 'defis', name: t(s.name), goal: 1, val: m[s.metric] ? 1 : 0, rank: 2, desc: t(s.desc), dec: false, unit: '', icon: '⭐' }));
   return list;
 }
 const medalDone = x => x.val >= x.goal;
@@ -150,8 +150,8 @@ function medalCheck(list) {
   store.set(KEYS.medals, seen.concat(fresh.map(x => x.id)));
   app.medalFresh = new Set([...(app.medalFresh || []), ...fresh.map(x => x.id)]);
   const top = [...fresh].sort((a, b) => b.rank - a.rank)[0];
-  toast(fresh.length === 1 ? `🏅 Nouvelle médaille : ${top.name} (${MEDAL_RANKS[top.rank].n})`
-    : `🏅 ${fresh.length} nouvelles médailles, dont ${top.name} (${MEDAL_RANKS[top.rank].n})`);
+  toast(fresh.length === 1 ? `🏅 Nouvelle médaille : ${top.name} (${t(MEDAL_RANKS[top.rank].n)})`
+    : `🏅 ${fresh.length} nouvelles médailles, dont ${top.name} (${t(MEDAL_RANKS[top.rank].n)})`);
 }
 
 /* ---------- Affichage (onglet Stats) ---------- */
@@ -178,6 +178,6 @@ function renderMedals() {
     ${next.length ? `<p style="margin:14px 0 2px;font-weight:650">Les prochaines</p>${next.map(medalRow).join('')}` : ''}
     <div style="margin-top:10px">${fams.map(f => {
       const items = list.filter(x => x.fam === f.id);
-      return `<div class="medal-fam"><div class="mf-head"><span>${f.icon} ${f.title}</span><span class="muted">${items.filter(medalDone).length} / ${items.length}</span></div>${items.map(medalRow).join('')}</div>`;
+      return `<div class="medal-fam"><div class="mf-head"><span>${f.icon} ${t(f.title)}</span><span class="muted">${items.filter(medalDone).length} / ${items.length}</span></div>${items.map(medalRow).join('')}</div>`;
     }).join('')}</div>`;
 }

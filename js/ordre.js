@@ -5,7 +5,7 @@
 /* ---------- Ordre des fenêtres (pages Saisie et Stats) ---------- */
 const ORD_LABELS = {
   statut: 'Résumé', volee: 'Volée en cours', minuteur: 'Minuteur', mode: 'Boutons Clavier / Cible', saisie: 'Saisie des flèches', notes: 'Notes de la séance', feuille: 'Feuille de marque',
-  kpis: 'Chiffres clés', objectif: 'Objectif', evolution: 'Évolution', regularite: 'Régularité', repartition: 'Répartition', numeros: 'Numéros de flèches',
+  kpis: 'Chiffres clés', graphes: 'Graphiques', objectif: 'Objectif', evolution: 'Évolution', regularite: 'Régularité', repartition: 'Répartition', numeros: 'Numéros de flèches',
   carte: 'Carte des impacts', volees: 'Cartographie par volée', records: 'Records', volume: "Volume d'entraînement", mois: 'Bilan du mois', periodes: 'Comparaison de périodes', medailles: 'Médailles'
 };
 const ordRoot = tab => tab === 'stats' ? $('#tab-stats') : $('#shoot-main');
@@ -17,6 +17,8 @@ function applyOrder() {
   const ids = saved.shoot || [];            // ancien ordre enregistré : les boutons de mode se placent juste avant la saisie
   if (ids.includes('saisie') && !ids.includes('mode')) ids.splice(ids.indexOf('saisie'), 0, 'mode');
   if (ids.includes('volee') && !ids.includes('minuteur')) ids.splice(ids.indexOf('volee') + 1, 0, 'minuteur');   // nouveau bloc : juste après la volée en cours
+  const st = saved.stats || [];
+  if (st.includes('kpis') && !st.includes('graphes')) st.splice(st.indexOf('kpis') + 1, 0, 'graphes');
   ['shoot', 'stats'].forEach(tab => ordBlocks(tab).forEach((el, i) => {
     const k = (saved[tab] || []).indexOf(el.dataset.ord);
     el.style.order = k < 0 ? 1000 + i : k;       // fenêtres inconnues : à la fin, dans l'ordre d'origine
