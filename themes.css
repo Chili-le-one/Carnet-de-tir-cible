@@ -37,3 +37,5 @@
 [data-theme="epure"] .h-sum{padding:0 0 6px}
 [data-theme="epure"] .menu{padding:0}
 
+[data-theme="epure"] .kpis{grid-template-columns:repeat(4,1fr);gap:8px}
+[data-theme="epure"] .kpi b{font-size:24px}

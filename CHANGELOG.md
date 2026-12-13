@@ -8,6 +8,14 @@ Les dates sont celles de la mise à disposition des fichiers.
 
 ---
 
+## v40 — 13 décembre 2026
+*Nouveau : `js/graphes.js`. Modifiés : `index.html`, `themes.css`, `i18n.js`, `sw.js`, `js/stats.js`, `js/ordre.js`, `js/medailles.js`, `js/actions.js`.*
+- Stats > Résumé : trois graphiques (score moyen 10 / 20 volées, moyenne par volée, moyenne par flèche) sous les chiffres clés, sur une ligne en thème Épuré.
+- Traduction anglaise des médailles et de la saisie de concours.
+
+---
+
+
 ## v39 — 9 décembre 2026
 *Fichiers modifiés : `index.html`, `style.css`, `i18n.js`, `sw.js`, `STRUCTURE.md`, `CHANGELOG.md`, `js/cartes.js`, `js/historique.js`, `js/actions.js`.*
 
