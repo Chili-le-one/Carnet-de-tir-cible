@@ -1,4 +1,4 @@
-/* Carnet de Tir Cible — trois graphiques en tête des Stats (v40).
+/* Carnet de Tir Cible — graphiques en tête des Stats (v40).
    Script classique : partage ses variables avec les autres fichiers de js/. */
 'use strict';
 
@@ -10,17 +10,18 @@ function grSvg(series, left, right, label) {
   if (!all.length) return `<p class="muted" style="font-size:13px;margin:4px 0">${t('Pas encore de séance de ce format.')}</p>`;
   let lo = Math.min(...all), hi = Math.max(...all);
   if (hi - lo < 1) { lo -= 0.5; hi += 0.5; }
-  const y = v => 76 - (v - lo) / (hi - lo) * 68;
+  const y = v => 12 + (hi - v) / (hi - lo) * 100;
   const num = v => (Math.round(v * 10) / 10).toLocaleString(window.__LOCALE || 'fr-FR');
-  let g = [hi, (hi + lo) / 2, lo].map(v => `<path d="M34 ${y(v)}H352" stroke="var(--line)"/><text x="0" y="${y(v) + 4}" font-size="11" fill="var(--muted)">${num(v)}</text>`).join('');
+  let g = [hi, (hi + lo) / 2, lo].map(v => `<line class="gl" x1="34" x2="310" y1="${y(v)}" y2="${y(v)}"/><text class="axt" x="29" y="${y(v) + 3}" text-anchor="end">${num(v)}</text>`).join('');
   series.forEach(s => {
     if (!s.v.length) return;
     const n = s.span || s.v.length;
-    const p = s.v.map((v, i) => [n > 1 ? 40 + i * 306 / (n - 1) : 193, y(v)]);
-    g += `<polyline fill="none" stroke="${s.c}" stroke-width="2.5" points="${p.map(q => q.join(',')).join(' ')}"/>` +
-      p.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="2.5" fill="${s.c}"/>`).join('');
+    const p = s.v.map((v, i) => [n > 1 ? 34 + i * 276 / (n - 1) : 172, y(v)]);
+    const pts = p.map(q => q.join(',')).join(' ');
+    if (p.length > 1) g += `<polygon points="${p[0][0]},112 ${pts} ${p[p.length - 1][0]},112" style="fill:${s.c};opacity:.12"/><polyline class="ch-line" style="stroke:${s.c}" points="${pts}"/>`;
+    g += p.map(q => `<circle class="ch-dot" style="stroke:${s.c}" cx="${q[0]}" cy="${q[1]}" r="4"/>`).join('');
   });
-  return `<svg class="chart" viewBox="0 0 358 94" role="img" aria-label="${t(label)}">${g}<text x="34" y="92" font-size="11" fill="var(--muted)">${left}</text><text x="352" y="92" text-anchor="end" font-size="11" fill="var(--muted)">${right}</text></svg>`;
+  return `<svg class="chart" viewBox="0 0 320 132" role="img" aria-label="${t(label)}">${g}<text class="axt" x="34" y="128">${left}</text><text class="axt" x="310" y="128" text-anchor="end">${right}</text></svg>`;
 }
 
 const grLegend = items => `<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px">${items.map(([c, s]) =>
@@ -52,13 +53,8 @@ function renderGraphs(data) {
     return { c: f.c, v, span: 20 };
   });
 
-  // 3. moyenne par flèche, toutes les séances filtrées
-  const per = data.slice().sort((a, b) => new Date(a.date) - new Date(b.date)).map(s => sessionStats(s).avg).slice(-20);
-
   const h = s => `<h3 style="margin:10px 0 4px">${t(s)}</h3>`;
   box.innerHTML =
     h('Score moyen (% du maximum)') + grLegend(score.map(s => [s.c, s.txt])) + grSvg(score, t('8 dernières séances'), '', 'Score moyen') +
-    h('Moyenne par volée') + grLegend(fmt.map(f => [f.c, `${f.n} ${t('volées')}`])) + grSvg(ends, `${t('volée')} 1`, `${t('volée')} 20`, 'Moyenne par volée') +
-    h('Moyenne par flèche') + `<div style="font-size:13px">${per.length ? `<b style="font-size:20px">${per[per.length - 1].toLocaleString(loc, { maximumFractionDigits: 1 })}</b> ${t('dernière séance')}` : ''}</div>` +
-    grSvg([{ c: 'var(--ink)', v: per }], '', '', 'Moyenne par flèche');
+    h('Moyenne par volée') + grLegend(fmt.map(f => [f.c, `${f.n} ${t('volées')}`])) + grSvg(ends, `${t('volée')} 1`, `${t('volée')} 20`, 'Moyenne par volée');
 }
