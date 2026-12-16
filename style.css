@@ -389,3 +389,15 @@ dialog.actsheet[open]{animation:act-up .2s ease-out}
 .act-btn{min-height:54px;justify-content:flex-start;gap:12px;padding:0 16px;font-size:16px;width:100%}
 .dens-legend{display:flex;align-items:center;gap:8px;max-width:380px;margin:8px auto 0;font-size:13px;color:var(--muted)}
 .dens-legend i{flex:1;height:10px;border-radius:5px;border:1px solid var(--line)}
+
+/* Tir nature */
+#tab-shoot.nat-on>:not(#nat-root){display:none!important}
+#tab-history.nat-on>:not(#nat-seg):not(#nat-hist){display:none!important}
+.nat-open{width:100%;margin-top:10px}
+.nat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.nat-grid.three{grid-template-columns:repeat(3,1fr)}
+.nat-grid .btn{padding:0 4px;justify-content:center}
+.nat-row{display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.nat-row span{flex:1}
+#nat-root label{display:block;margin-bottom:10px}
+#nat-root input,#nat-root select{display:block;width:100%;min-height:44px}

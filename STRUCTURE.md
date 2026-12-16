@@ -33,6 +33,7 @@ Aucun fichier n'a besoin d'être compilé : on met tout le dossier en ligne tel 
 | `ui.js` | Bouton « i » (explications `.hint` d'une carte), sous-onglets des Stats, pages des Réglages | 3 Ko |
 | `events.js` | Écouteurs d'événements | 5 Ko |
 | `main.js` | Démarrage | 2 Ko |
+| `nature.js` | Tir nature (entraînement) : saisie et historique, clé `carnet_tir_nature`, chargé après `events.js` |
 
 Les fichiers de `js/` sont des scripts classiques : ils partagent leurs variables et doivent rester dans l'ordre d'`index.html`.
 

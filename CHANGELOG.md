@@ -8,6 +8,12 @@ Les dates sont celles de la mise à disposition des fichiers.
 
 ---
 
+## v41 — 16 décembre 2026
+- Tir nature (entraînement) : bouton dans Saisie, saisie par cible, historique Salle / Nature, CSV. Nouveau : `js/nature.js`.
+- Les séances nature ne sont pas encore dans la sauvegarde.
+
+---
+
 ## v40 — 13 décembre 2026
 *Nouveau : `js/graphes.js`. Modifiés : `index.html`, `themes.css`, `i18n.js`, `sw.js`, `js/stats.js`, `js/ordre.js`, `js/medailles.js`, `js/actions.js`.*
 - Stats > Résumé : trois graphiques (score moyen 10 / 20 volées, moyenne par volée, moyenne par flèche) sous les chiffres clés, sur une ligne en thème Épuré.
