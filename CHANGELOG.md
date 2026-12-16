@@ -8,6 +8,12 @@ Les dates sont celles de la mise à disposition des fichiers.
 
 ---
 
+## v42 — 16 décembre 2026
+- Nature : distances par flèche, limitées selon le piquet, 7 m d’écart au plus ; résumé du règlement.
+- Stats : graphiques au même style, doublon « moyenne par flèche » retiré, Objectif sous la courbe.
+
+---
+
 ## v41 — 16 décembre 2026
 - Tir nature (entraînement) : bouton dans Saisie, saisie par cible, historique Salle / Nature, CSV. Nouveau : `js/nature.js`.
 - Les séances nature ne sont pas encore dans la sauvegarde.
