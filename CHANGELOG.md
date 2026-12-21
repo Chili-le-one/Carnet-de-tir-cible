@@ -8,6 +8,13 @@ Les dates sont celles de la mise à disposition des fichiers.
 
 ---
 
+## v43 — 21 décembre 2026
+- Historique : grouper ou dégrouper deux séries de 10 volées du même jour, comptées en 20 volées dans les graphiques et les records.
+- Courbe d’évolution : entraînement et concours en deux couleurs.
+- Nature : réussite par piquet et par distance.
+
+---
+
 ## v42 — 16 décembre 2026
 - Nature : distances par flèche, limitées selon le piquet, 7 m d’écart au plus ; résumé du règlement.
 - Stats : graphiques au même style, doublon « moyenne par flèche » retiré, Objectif sous la courbe.

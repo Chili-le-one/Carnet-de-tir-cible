@@ -67,6 +67,9 @@ Les fichiers de `js/` sont des scripts classiques : ils partagent leurs variable
 ## Pour les tests (dossier `dev/`, ne pas mettre en ligne)
 `dev/build_test.py` assemble une page de test, puis `node dev/<test>.js` (jsdom et fake-indexeddb à installer avec `npm i`).
 
+## Données ajoutées en v43
+- `s.group` : id de l’autre série de 10 volées. `groupsOf()` (core.js) calcule la séance virtuelle de 20 volées.
+
 ## Données ajoutées en v24
 - `s.trial` : volées d'essai (à part de `s.ends`, donc jamais comptées) ; `config.trialEnds` = leur nombre. `currentEndIndex` est un rang global (essais d'abord).
 - `a.n` : numéro de la flèche ; `config.trackNums` active le suivi.
