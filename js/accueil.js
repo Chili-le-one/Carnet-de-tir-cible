@@ -24,5 +24,5 @@ function renderHome() {
     .sort((a, b) => b.val / b.goal - a.val / a.goal)[0];
   $('#home-medal').hidden = !next;
   if (next) $('#home-medal').innerHTML = `<b>Prochaine médaille : ${esc(next.name)}</b><span>${esc(next.desc)}</span>
-    <div class="home-gauge"><i style="width:${Math.min(100, next.val / next.goal * 100)}%"></i></div><span>${next.dec ? next.val.toFixed(1) : next.val} sur ${next.goal}</span>`;
+    <div class="home-gauge"><i style="width:${Math.min(100, next.val / next.goal * 100)}%"></i></div><span>${medalNum(next, next.val)} sur ${medalNum(next, next.goal)}</span>`;
 }
