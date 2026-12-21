@@ -36,14 +36,15 @@
 
   const shoot = $('#tab-shoot'), root = document.createElement('div');
   root.id = 'nat-root'; shoot.appendChild(root);
-  $$('#tab-shoot [data-action="new"]').forEach(b => {
-    b.innerHTML = '<span data-i="plus"></span>Démarrer une séance blasons';
-    b.insertAdjacentHTML('afterend', btn('open', 'Démarrer une séance nature', '', 'big nat-open'));
+  $$('#tab-shoot [data-action="new"]:not(.home-card)').forEach(b => {
+    b.innerHTML = '<span data-i="plus"></span>Démarrer une séance cible';
+    b.insertAdjacentHTML('afterend', btn('open', 'Démarrer une séance parcours', '', 'big nat-open'));
   });
 
   function render() {
     shoot.classList.toggle('nat-on', show);
-    $$('.nat-open').forEach(b => b.textContent = data.cur ? 'Reprendre la séance nature' : 'Démarrer une séance nature');
+    $$('.nat-open:not(.home-card)').forEach(b => b.textContent = data.cur ? 'Reprendre la séance parcours' : 'Démarrer une séance parcours');
+    $$('.nat-label').forEach(b => b.textContent = data.cur ? 'Reprendre →' : 'Démarrer →');
     if (!show) { root.innerHTML = ''; return; }
     const s = data.cur;
     if (!s) {
@@ -65,7 +66,7 @@
   }
 
   const tab = $('#tab-history'), box = document.createElement('div');
-  tab.insertAdjacentHTML('afterbegin', `<div class="seg" id="nat-seg">${['Salle', 'Nature'].map((l, i) => `<button data-nat="hist" data-v="${i}" aria-pressed="${!i}">${l}</button>`).join('')}</div>`);
+  tab.insertAdjacentHTML('afterbegin', `<div class="seg" id="nat-seg">${['Cible', 'Parcours'].map((l, i) => `<button data-nat="hist" data-v="${i}" aria-pressed="${!i}">${l}</button>`).join('')}</div>`);
   box.id = 'nat-hist'; tab.appendChild(box);
   // Points obtenus par flèche, en % du maximum, par piquet et par distance (réelle, sinon estimée).
   function natStats() {

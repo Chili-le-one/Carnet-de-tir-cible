@@ -251,6 +251,7 @@ function pointerToSvg(e, svg = $('#svg-target')) {
 function renderShoot() {
   const s = app.session;
   $('#shoot-empty').hidden = !!s;
+  if (!s) renderHome();
   $('#shoot-main').hidden = !s;
   if (!s) { updateWakeLock(); timerRender(); applyQuick(); return; }
 

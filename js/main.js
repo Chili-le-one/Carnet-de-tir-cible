@@ -42,7 +42,6 @@ function init() {
     toast('Séance en cours reprise.');
   } else {
     renderShoot();
-    showSetup();
   }
 }
 init();
