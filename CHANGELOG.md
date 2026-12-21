@@ -8,6 +8,11 @@ Les dates sont celles de la mise à disposition des fichiers.
 
 ---
 
+## v45 — 21 décembre 2026
+- Accueil : progression de la médaille arrondie, écart entre les cartes corrigé.
+
+---
+
 ## v44 — 21 décembre 2026
 - Nouvel accueil (cartes Cible et Parcours, semaine, prochaine médaille) ; plus de fenêtre « Nouvelle séance » au démarrage.
 - « Salle / Nature » renommé « Cible / Parcours ».

@@ -424,3 +424,4 @@ dialog.actsheet[open]{animation:act-up .2s ease-out}
 .home-bars i.on{background:#c8442b}
 .home-gauge{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
 .home-gauge i{display:block;height:100%;background:#e0ac00}
+.home .nat-open{margin-top:0}
