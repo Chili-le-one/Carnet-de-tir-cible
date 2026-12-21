@@ -200,6 +200,15 @@ function sessionStats(s) {
            avg: arrows.length ? total / arrows.length : 0, complete: arrows.length >= planned };
 }
 
+/* Deux séries de 10 volées groupées (s.group = id de l'autre) : séance virtuelle de 20 volées, jamais enregistrée. */
+function groupsOf(list) {
+  return list.flatMap(a => {
+    const b = a.group && list.find(x => x.id === a.group && x.group === a.id);
+    if (!b || new Date(a.date) > new Date(b.date)) return [];
+    return [{ ...a, id: a.id + '+' + b.id, date: b.date, group: null, config: { ...a.config, totalEnds: 20 },
+      ends: [a, b].flatMap(s => Array.from({ length: 10 }, (_, i) => s.ends[i] || [])) }];
+  });
+}
 function isValidSession(s) {
   return !!(s && s.config && Array.isArray(s.ends) && s.id
     && Number.isFinite(+s.config.arrowsPerEnd) && +s.config.arrowsPerEnd > 0

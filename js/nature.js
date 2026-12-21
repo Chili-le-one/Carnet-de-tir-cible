@@ -67,10 +67,26 @@
   const tab = $('#tab-history'), box = document.createElement('div');
   tab.insertAdjacentHTML('afterbegin', `<div class="seg" id="nat-seg">${['Salle', 'Nature'].map((l, i) => `<button data-nat="hist" data-v="${i}" aria-pressed="${!i}">${l}</button>`).join('')}</div>`);
   box.id = 'nat-hist'; tab.appendChild(box);
+  // Points obtenus par flèche, en % du maximum, par piquet et par distance (réelle, sinon estimée).
+  function natStats() {
+    const byPeg = {}, byDist = {};
+    data.list.forEach(s => s.targets.forEach(t => [0, 1].forEach(n => {
+      const d = parseFloat(String(two(t.real)[n] || two(t.est)[n]).replace(',', '.'));
+      const band = !d ? null : d <= 10 ? '5–10 m' : d <= 20 ? '11–20 m' : d <= 30 ? '21–30 m' : 'plus de 30 m';
+      [[byPeg, (PEGS[s.peg] || [])[n]], [byDist, band]].forEach(([o, k]) => {
+        if (!k) return;
+        const r = o[k] || (o[k] = { n: 0, p: 0, max: 0, miss: 0 });
+        r.n++; r.p += PTS[n][t.a[n]] || 0; r.max += PTS[n]['Tué']; r.miss += t.a[n] === 'Manqué';
+      });
+    })));
+    const table = (title, o, keys) => `<table style="width:100%;text-align:center;margin-bottom:10px"><tr><th>${title}</th><th>Flèches</th><th>Réussite</th><th>Manqués</th></tr>${keys.filter(k => o[k]).map(k =>
+      `<tr><th>${k}</th><td>${o[k].n}</td><td>${Math.round(o[k].p / o[k].max * 100)} %</td><td>${o[k].miss}</td></tr>`).join('')}</table>`;
+    return `<div class="card">${table('Piquet', byPeg, ['Rouge', 'Bleu', 'Blanc', 'Rose'])}${table('Distance', byDist, ['5–10 m', '11–20 m', '21–30 m', 'plus de 30 m'])}<p class="muted">Réussite : points obtenus sur le maximum possible.</p></div>`;
+  }
   function renderHist() {
     tab.classList.toggle('nat-on', hist);
     $$('#nat-seg button').forEach(b => b.setAttribute('aria-pressed', String(!!+b.dataset.v === hist)));
-    box.innerHTML = !hist ? '' : data.list.map((s, i) =>
+    box.innerHTML = !hist ? '' : (data.list.length ? natStats() : '') + data.list.map((s, i) =>
       `<div class="card"><b>${day(s)} · départ ${s.peg}</b><p>${sum(s)}</p>${rows(s)}<div class="grid2">${btn('csv', 'CSV', i, 'sm')}${btn('drop', 'Supprimer', i, 'sm danger')}</div></div>`
     ).join('') || '<div class="card empty"><p>Aucune séance nature terminée.</p></div>';
   }

@@ -29,7 +29,7 @@ const grLegend = items => `<div style="display:flex;gap:16px;flex-wrap:wrap;font
 
 function renderGraphs(data) {
   const box = $('#graphs-card');
-  const asc = data.filter(s => !s.manual).sort((a, b) => new Date(a.date) - new Date(b.date));
+  const asc = data.concat(groupsOf(data)).filter(s => !s.manual).sort((a, b) => new Date(a.date) - new Date(b.date));
   const fmt = [10, 20].map((n, i) => ({ n, c: i ? GR_C20 : GR_C10,
     list: asc.filter(s => s.config.totalEnds === n && sessionStats(s).complete) }));
   const loc = window.__LOCALE || 'fr-FR';

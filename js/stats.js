@@ -35,7 +35,7 @@ function seriesBest(s, n) {
 
 function recordsOf(list) {
   const r = { formats: {}, avg: null, series: {}, ends: {} };
-  list.forEach(x => {
+  list.concat(groupsOf(list)).forEach(x => {
     const st = sessionStats(x);
     if (st.complete && (!r.formats[st.planned] || st.total > r.formats[st.planned].v)) r.formats[st.planned] = { v: st.total, date: x.date };
     if (st.count >= RECORD_MIN && (!r.avg || st.avg > r.avg.v)) r.avg = { v: st.avg, date: x.date };
@@ -135,7 +135,7 @@ function fillFilters() {
   $('#f-bow-wrap').hidden = bows.length < 2;
 }
 
-function lineChart(vals, labels, dec, marks = []) {
+function lineChart(vals, labels, dec, marks = [], colors = []) {
   const W = 320, H = 160, L = 34, R = 10, T = 12, B = 24;
   let lo = Math.min(...vals), hi = Math.max(...vals);
   if (lo === hi) { lo -= 1; hi += 1; }
@@ -150,7 +150,7 @@ function lineChart(vals, labels, dec, marks = []) {
   const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
   const line = vals.length > 1 ? `<polyline class="ch-line" points="${pts.join(' ')}"/>` : '';
   const area = vals.length > 1 ? `<polygon class="ch-area" points="${x(0).toFixed(1)},${H - B} ${pts.join(' ')} ${x(vals.length - 1).toFixed(1)},${H - B}"/>` : '';
-  const dots = vals.map((v, i) => `<circle class="ch-dot" cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="4"><title>${esc(labels[i])} : ${v.toFixed(dec)}</title></circle>`).join('');
+  const dots = vals.map((v, i) => `<circle class="ch-dot" ${colors[i] ? `style="stroke:${colors[i]};fill:${colors[i]}"` : ''} cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="4"><title>${esc(labels[i])} : ${v.toFixed(dec)}</title></circle>`).join('');
   const mk = vals.length > 1 ? marks.map(m => {
     const mx = x(m.pos).toFixed(1);
     return `<line x1="${mx}" x2="${mx}" y1="${T}" y2="${H - B}" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>` +
@@ -430,8 +430,10 @@ function renderStats() {
   }
   const shown = marks.slice(-9);
   shown.forEach((m, i) => { m.n = i + 1; });
-  $('#evo-chart').innerHTML = lineChart(vals, asc.map(s => fmtDate(s.date)), useTotal ? 0 : 1, shown);
-  $('#evo-gear').innerHTML = shown.map(m => `<div class="muted" style="font-size:13px;margin-top:4px"><b style="color:var(--ink)">${m.n}</b> · ${esc(fmtDate(m.g.date + 'T12:00:00'))} — ${esc(m.g.text)}</div>`).join('');
+  const days = new Set(store.get(KEYS.contests, []).map(c => c.date));
+  const dotColors = asc.map(s => s.contest || days.has(dayKey(new Date(s.date))) ? '#d97706' : '#3b82c4');
+  $('#evo-chart').innerHTML = lineChart(vals, asc.map(s => fmtDate(s.date)), useTotal ? 0 : 1, shown, dotColors);
+  $('#evo-gear').innerHTML = grLegend([['#3b82c4', 'Entraînement'], ['#d97706', 'Concours']]) + shown.map(m => `<div class="muted" style="font-size:13px;margin-top:4px"><b style="color:var(--ink)">${m.n}</b> · ${esc(fmtDate(m.g.date + 'T12:00:00'))} — ${esc(m.g.text)}</div>`).join('');
   renderRegularity(data);
   renderNumbers(data);
   renderPeriods(data);

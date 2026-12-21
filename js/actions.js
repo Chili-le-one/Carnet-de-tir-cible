@@ -26,7 +26,7 @@ function setMode(m) {
 
 /* ---------- Actions (délégation d'événements) ---------- */
 
-const APP_VERSION = 'v42 · 16 déc. 2026';
+const APP_VERSION = 'v43 · 21 déc. 2026';
 let deferredInstall = null;
 
 const actions = {
@@ -130,6 +130,7 @@ const actions = {
   'summary-stats': () => { $('#dlg-summary').close(); switchTab('stats'); },
   reopen: async () => { if (await reopen()) toast('Séance rouverte : annulez une flèche pour corriger.'); },
   'open-session': d => openSession(d.id),
+  'set-group': d => setGroup(d.id),
   'delete-session': d => deleteSession(d.id),
   'export-json': () => exportJSON(),
   'export-csv': () => exportCSV(),

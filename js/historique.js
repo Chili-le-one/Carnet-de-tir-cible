@@ -39,7 +39,7 @@ function renderHistory() {
         </div>
       </div>
       <div class="h-body">
-        ${cname}<div class="muted" style="font-size:13px">Moy. ${st.count ? st.avg.toFixed(1) : '–'} · 10 et X : ${st.tens}</div>${metaLine(s)}
+        ${cname}${partnerOf(s) ? `<div class="row" style="margin-bottom:6px"><span class="chip">20 volées groupées : ${st.total + sessionStats(partnerOf(s)).total} pts</span></div>` : ''}<div class="muted" style="font-size:13px">Moy. ${st.count ? st.avg.toFixed(1) : '–'} · 10 et X : ${st.tens}</div>${metaLine(s)}
       </div>
     </div>`;
   }).join('');
@@ -52,12 +52,28 @@ function sheetOpen(title, items) {
   $('#act-list').onclick = () => $('#dlg-act').close();   // la fenêtre se ferme, puis l'action du bouton s'exécute
   $('#dlg-act').showModal();
 }
+const partnerOf = s => app.sessions.find(x => x.id === s.group && x.group === s.id);
+const canGroup = s => !s.manual && s.config.totalEnds === 10 && sessionStats(s).complete && !partnerOf(s);
+const groupKey = s => [dayKey(new Date(s.date)), s.config.distance, s.config.targetType, s.config.arrowsPerEnd, s.bow, !!s.noSight].join('|');
+const hhmm = s => new Date(s.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+function setGroup(value) {
+  const [a, b] = value.split('|').map(id => app.sessions.find(x => x.id === id));
+  if (!a) return;
+  if (b) { a.group = b.id; b.group = a.id; }
+  else { const p = partnerOf(a); if (p) delete p.group; delete a.group; }
+  saveSessions();
+  renderHistory();
+  toast(b ? 'Séries groupées : 20 volées.' : 'Séries dégroupées.');
+}
 function histSheet(id) {
   const s = app.sessions.find(x => x.id === id);
   if (!s) return;
   const st = sessionStats(s);
   sheetOpen(`${fmtDate(s.date, true)} · ${st.total} pts`, [
     s.manual ? { label: 'Modifier', action: 'contest-edit', id } : { label: 'Consulter', action: 'open-session', id },
+    ...(partnerOf(s) ? [{ label: 'Dégrouper les 2 séries', action: 'set-group', id }]
+      : canGroup(s) ? app.sessions.filter(x => x.id !== id && canGroup(x) && groupKey(x) === groupKey(s))
+        .map(x => ({ label: `Grouper avec la série de ${hhmm(x)} (${sessionStats(x).total} pts)`, action: 'set-group', id: `${id}|${x.id}` })) : []),
     { label: 'Supprimer la séance', action: 'delete-session', id, danger: true, icon: 'trash' }
   ]);
 }
