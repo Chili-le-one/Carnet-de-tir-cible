@@ -8,6 +8,12 @@ Les dates sont celles de la mise à disposition des fichiers.
 
 ---
 
+## v44 — 21 décembre 2026
+- Nouvel accueil (cartes Cible et Parcours, semaine, prochaine médaille) ; plus de fenêtre « Nouvelle séance » au démarrage.
+- « Salle / Nature » renommé « Cible / Parcours ».
+
+---
+
 ## v43 — 21 décembre 2026
 - Historique : grouper ou dégrouper deux séries de 10 volées du même jour, comptées en 20 volées dans les graphiques et les records.
 - Courbe d’évolution : entraînement et concours en deux couleurs.

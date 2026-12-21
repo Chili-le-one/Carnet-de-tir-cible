@@ -22,6 +22,7 @@ Aucun fichier n'a besoin d'être compilé : on met tout le dossier en ligne tel 
 | `stats.js` | Onglet Stats : filtres, objectif, records, régularité, numéros de flèches, volume, bilan du mois, comparaison de périodes | 30 Ko |
 | `cartes.js` | Onglet Stats : carte des impacts (densité en échelle de chaleur sur blason grisé, points), ellipse, cartographie par volée, comparaison de deux volées | 17 Ko |
 | `medailles.js` | Médailles (~135, 5 niveaux) : `medalMetrics()`, `medalList()`, `medalCheck()` (félicitation unique), `renderMedals()` (carte de l'onglet Stats) | 11 Ko |
+| `accueil.js` | Écran d'accueil : `renderHome()` (semaine, prochaine médaille) | 2 Ko |
 | `historique.js` | Onglet Historique : liste, fenêtre du bas des actions (`sheetOpen()`, `histSheet()`), calendrier, volumes de flèches sans score (`volumes()`, `volAdd`, `volDel`, `mergeVolumes`) | 12 Ko |
 | `concours.js` | Saisie d'un score de concours sans la cible : score final seul (`s.manual`) ou toutes les flèches au clavier | 7 Ko |
 | `sauvegarde.js` | Rappel, export/import (séances + fiches + volumes), copies automatiques, partage | 12 Ko |

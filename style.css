@@ -401,3 +401,26 @@ dialog.actsheet[open]{animation:act-up .2s ease-out}
 .nat-row span{flex:1}
 #nat-root label{display:block;margin-bottom:10px}
 #nat-root input,#nat-root select{display:block;width:100%;min-height:44px}
+
+/* Accueil (v44) */
+.home{display:flex;flex-direction:column;gap:14px}
+.home[hidden]{display:none}
+.home-head{background:#141d30;color:#fff;border-radius:22px;padding:22px 20px}
+.home-head h2{margin:0;font-size:28px;color:#fff}
+.home-head p{margin:6px 0 0;color:#f5c518}
+.home-card{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:128px;padding:20px;border:0;border-radius:22px;color:#fff;font:inherit;text-align:left;box-shadow:0 8px 18px rgba(40,35,20,.22)}
+.home-card>span{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.home-card b{font-size:24px}
+.home-card svg{flex:none}
+.home-card.cible{background:#a93721}
+.home-card.parcours{background:#2f6b45}
+.home-box{display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 3px 12px rgba(40,35,20,.12)}
+.home-box[hidden]{display:none}
+[data-theme="epure"] .home-box{background:#fff}
+.home-box span{font-size:13px;color:var(--muted)}
+.home-bars{display:flex;align-items:flex-end;gap:8px}
+.home-bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.home-bars i{width:100%;border-radius:5px;background:var(--line)}
+.home-bars i.on{background:#c8442b}
+.home-gauge{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.home-gauge i{display:block;height:100%;background:#e0ac00}
