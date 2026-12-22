@@ -31,7 +31,7 @@
       </div>
     </div>
     <div id="shoot-empty" class="home" hidden>
-      <div class="home-head"><h2 id="home-hello">Bonjour</h2><p>Prêt à tirer ?</p></div>
+      <div class="home-head" id="home-profile" role="button" tabindex="0" aria-label="Ouvrir mon profil"><h2 id="home-hello">Bonjour</h2><p>Prêt à tirer ? · Mon profil ›</p></div>
       <button class="home-card cible" data-action="new"><span><b>Cible</b><span>Salle et TAE</span><strong>Démarrer →</strong></span><svg width="92" height="92" viewBox="0 0 80 80" aria-hidden="true"><path d="M24 36 10 77M56 36 70 77M40 40V68" stroke="#e2b877" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="45" cy="30" rx="21.5" ry="27" fill="#b8894a"/><g transform="translate(17.6 2) scale(.56 .7)"><circle cx="40" cy="40" r="38" fill="#fff" stroke="#777" stroke-width=".5"/><circle cx="40" cy="40" r="31" fill="#222" stroke="#777" stroke-width=".5"/><circle cx="40" cy="40" r="24" fill="#2f86c8" stroke="#777" stroke-width=".5"/><circle cx="40" cy="40" r="16" fill="#d9382c" stroke="#777" stroke-width=".5"/><circle cx="40" cy="40" r="8" fill="#f5c518" stroke="#777" stroke-width=".5"/></g><path d="M39 28 9 19M42 33 11 31M38 36 12 44" stroke="#141d30" stroke-width="2" stroke-linecap="round"/><path d="M9 19 7 13 15 21ZM9 19 3 22 14 21ZM11 31 7 26 17 31ZM11 31 7 36 17 31ZM12 44 6 41 18 42ZM12 44 10 50 18 42Z" fill="#ffffff" stroke="#141d30" stroke-width=".8"/></svg></button>
       <button class="home-card parcours nat-open" data-nat="open"><span><b>Parcours</b><span>Nature, entraînement</span><strong class="nat-label">Démarrer →</strong></span><svg width="92" height="92" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#e3eedf"/><path d="M5 56C18 46 30 50 42 44C54 38 66 44 75 40C78 60 62 78 40 78C22 78 8 70 5 56Z" fill="#7fae6a"/><path d="M20 74C24 62 52 62 50 53C49 49 42 47 44 44H48C52 47 64 50 62 58C60 68 44 68 45 77C36 79 27 78 20 74Z" fill="#d8b98a"/><rect x="23" y="24" width="8" height="38" rx="2" fill="#8a5a36"/><rect x="23" y="24" width="8" height="12" rx="2" fill="#d9382c"/></svg></button>
       <div class="home-box" id="home-contest" hidden></div>
@@ -229,16 +229,22 @@
     <div id="set-home">
     <div class="row between" style="margin-bottom:8px"><span class="muted" style="font-size:14px">Mode simple : réglages avancés masqués</span><button class="btn sm" id="btn-adv" data-action="adv-toggle">Tout afficher</button></div>
     <script>try{if(localStorage.getItem("carnet_tir_avances")==="1"){document.getElementById("tab-data").classList.add("show-adv");document.getElementById("btn-adv").textContent="Mode simple";}}catch(e){}</script>
-    <div class="card menu"><button class="menu-row" data-action="set-open" data-s="profil"><span>Profil de tir<small>Archer, arc, type d'arc</small></span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="prefs"><span>Préférences<small>Thème, langue, minuteur, loupe</small></span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="fiches"><span>Fiches de réglage</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="materiel"><span>Journal du matériel</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="modeles"><span>Modèles de séance</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="dispo"><span>Disposition</span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="sauvegarde"><span>Sauvegarde<small>Export, import, copies</small></span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="appli"><span>Application</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="zone"><span>Zone sensible</span><i aria-hidden="true">›</i></button></div></div>
+    <div class="card menu"><button class="menu-row" data-action="set-open" data-s="profil"><span>Mon profil<small>Archer, arc, matériel</small></span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="prefs"><span>Préférences<small>Thème, langue, minuteur, loupe</small></span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="modeles"><span>Modèles de séance</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="dispo"><span>Disposition</span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="sauvegarde"><span>Sauvegarde<small>Export, import, copies</small></span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="appli"><span>Application</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="zone"><span>Zone sensible</span><i aria-hidden="true">›</i></button></div></div>
     <div class="card set-sec" data-set="profil">
       <div class="set-back"><button class="btn sm" data-action="set-back">‹ Réglages</button></div>
-      <h2>Profil de tir</h2>
+      <h2>Mon profil</h2>
       <div class="fields">
         <label>Archer<input id="pf-name" autocomplete="name" placeholder="Votre nom"></label>
         <label>Arc<input id="pf-bow" autocomplete="off" placeholder="ex. Hoyt Formula, 38 lb"></label>
         <label>Type d'arc<select id="pf-type"><option value="">Non précisé</option><option value="Arc classique">Arc classique</option><option value="Arc à poulies">Arc à poulies</option><option value="Arc nu (barebow)">Arc nu (barebow)</option><option value="Longbow">Longbow</option><option value="Arc droit / traditionnel">Arc droit / traditionnel</option><option value="Autre">Autre</option></select></label>
       </div>
       <p class="muted hint" style="margin:10px 0 0;font-size:13px">Ces informations sont enregistrées avec chaque nouvelle séance.</p>
+      <h2 style="margin-top:20px">Mon matériel</h2>
+      <p class="muted hint" style="margin-top:0;font-size:13px">Une fiche par arc, avec des variantes datées. À chaque changement, ajoutez une variante et notez ce qui a changé : cela apparaît dans l'historique et sur la courbe d'évolution.</p>
+      <div id="sheet-list"></div>
+      <button class="btn" style="margin-top:8px" data-action="sheet-new"><span data-i="plus"></span>Nouvelle fiche (arc)</button>
+      <h3 style="margin:18px 0 0">Historique des changements</h3>
+      <div id="gear-list" style="margin-top:8px"></div>
     </div>
 
     <div class="card set-sec" data-set="prefs">
@@ -270,28 +276,6 @@
           </select>
         </label>
       </div>
-    </div>
-
-    <div class="card set-sec adv" data-set="fiches">
-      <div class="set-back"><button class="btn sm" data-action="set-back">‹ Réglages</button></div>
-      <h2>Fiches de réglage</h2>
-      <p class="muted hint" style="margin-top:0;font-size:13px">Une fiche par arc, avec des variantes datées (diamètre des flèches, poids, hauteur de corde…). La variante choisie est liée à chaque séance ; le diamètre des flèches sert à la règle de la ligne en mode Cible.</p>
-      <div id="sheet-list"></div>
-      <button class="btn" style="margin-top:8px" data-action="sheet-new"><span data-i="plus"></span>Nouvelle fiche (arc)</button>
-    </div>
-
-    <div class="card set-sec adv" data-set="materiel">
-      <div class="set-back"><button class="btn sm" data-action="set-back">‹ Réglages</button></div>
-      <h2>Journal du matériel</h2>
-      <p class="muted hint" style="margin-top:0;font-size:13px">Notez un changement (flèches, corde, repose-flèche…) : il apparaît sur la courbe d'évolution des statistiques.</p>
-      <div class="fields">
-        <div class="two">
-          <label>Date<input id="gear-date" type="date"></label>
-          <label>Changement<input id="gear-text" maxlength="80" placeholder="ex. Nouvelles flèches" autocomplete="off"></label>
-        </div>
-        <button class="btn" data-action="gear-add"><span data-i="plus"></span>Ajouter</button>
-      </div>
-      <div id="gear-list" style="margin-top:8px"></div>
     </div>
 
     <div class="card set-sec adv" data-set="modeles">
@@ -420,7 +404,8 @@
       <label>Pointe (grains)<input id="v-point" maxlength="30" autocomplete="off"></label>
       <label>Empennage<input id="v-fletch" maxlength="30" autocomplete="off"></label>
     </div>
-    <label>Remarques<textarea id="v-notes" rows="2" maxlength="300"></textarea></label>
+    <label>Qu’est-ce qui a changé ?<input id="v-change" maxlength="80" placeholder="ex. Nouvelle corde" autocomplete="off"></label>
+      <label>Remarques<textarea id="v-notes" rows="2" maxlength="300"></textarea></label>
     <button class="btn primary big" data-action="var-save"><span data-i="check"></span>Enregistrer</button>
   </div>
 </dialog>

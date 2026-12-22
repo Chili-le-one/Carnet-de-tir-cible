@@ -8,6 +8,13 @@ Les dates sont celles de la mise à disposition des fichiers.
 
 ---
 
+## v47 — 22 décembre 2026
+- Graphiques : retour à l’aspect précédent, points un peu plus petits, tendance en transparence.
+- Accueil : l’en-tête ouvre le profil.
+- « Mon profil » regroupe les fiches de réglage et l’historique du matériel (anciennes notes gardées), avec les flèches tirées depuis la dernière corde. Nouveaux textes non traduits.
+
+---
+
 ## v46 — 22 décembre 2026
 - Graphiques : points plus petits et courbe de tendance.
 - Accueil : compte à rebours du prochain concours ; bilan de l’année (15 déc. au 31 janv.) avec image à partager.
