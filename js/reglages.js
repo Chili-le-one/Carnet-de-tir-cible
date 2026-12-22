@@ -1,4 +1,4 @@
-/* Carnet de Tir Cible — réglages : profil, préférences, journal du matériel.
+/* Carnet de Tir Cible — réglages : profil, préférences, historique du matériel.
    Script classique : partage ses variables avec les autres fichiers de js/ (voir l'ordre dans index.html). */
 'use strict';
 
@@ -52,25 +52,17 @@ function savePrefs() {
   timerRender();
 }
 
-/* ---------- Journal du matériel ---------- */
+/* ---------- Historique du matériel ---------- */
 const getGear = () => store.get(KEYS.gear, []);
+/* Flèches tirées depuis une date (séances sur cible et volumes sans score). */
+const arrowsSince = date => app.sessions.filter(x => dayKey(new Date(x.date)) >= date).reduce((n, x) => n + sessionStats(x).count, 0)
+  + volumes().filter(v => v.date >= date).reduce((n, v) => n + (+v.arrows || 0), 0);
 function renderGear() {
-  const d = $('#gear-date');
-  if (!d.value) d.value = today();
   const list = [...getGear()].sort((a, b) => a.date < b.date ? 1 : -1);
+  const string = list.find(g => /corde/i.test(g.text) && !/hauteur/i.test(g.text));
   $('#gear-list').innerHTML = list.length ? list.map(g =>
-    `<div class="rec"><div><b>${esc(fmtDate(g.date + 'T12:00:00', false))}</b> · ${esc(g.text)}</div><button class="btn sm danger" data-action="gear-del" data-id="${esc(g.id)}" aria-label="Supprimer">${icon('trash')}</button></div>`).join('')
+    `<div class="rec"><div><b>${esc(fmtDate(g.date + 'T12:00:00', false))}</b> · ${esc(g.text)}${g === string ? `<div class="muted" style="font-size:13px">${arrowsSince(g.date)} flèches tirées depuis</div>` : ''}</div><button class="btn sm danger" data-action="gear-del" data-id="${esc(g.id)}" aria-label="Supprimer">${icon('trash')}</button></div>`).join('')
     : '<p class="muted" style="margin:6px 0 0;font-size:13px">Aucun changement noté pour l\'instant.</p>';
-}
-function addGear() {
-  const text = $('#gear-text').value.trim(), date = $('#gear-date').value || today();
-  if (!text) { toast('Décrivez le changement de matériel.'); return; }
-  const list = getGear();
-  list.push({ id: 'g' + Date.now(), date, text: text.slice(0, 80) });
-  store.set(KEYS.gear, list);
-  $('#gear-text').value = '';
-  renderGear();
-  toast('Changement ajouté.');
 }
 function delGear(id) {
   store.set(KEYS.gear, getGear().filter(g => g.id !== id));

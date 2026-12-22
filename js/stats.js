@@ -151,10 +151,10 @@ function lineChart(vals, labels, dec, marks = [], colors = []) {
     g += `<line class="gl" x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="axt" x="${L - 5}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end">${v.toFixed(dec)}</text>`;
   });
   const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
-  const line = (vals.length > 1 ? `<polyline class="ch-line${vals.length > 2 ? ' ch-raw' : ''}" points="${pts.join(' ')}"/>` : '') +
+  const line = (vals.length > 1 ? `<polyline class="ch-line${''}" points="${pts.join(' ')}"/>` : '') +
     (vals.length > 2 ? `<polyline class="ch-line ch-trend" points="${rolling(vals).map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>` : '');
-  const area = '';
-  const dots = vals.map((v, i) => `<circle class="ch-dot" ${colors[i] ? `style="stroke:${colors[i]};fill:${colors[i]}"` : ''} cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.5"><title>${esc(labels[i])} : ${v.toFixed(dec)}</title></circle>`).join('');
+  const area = vals.length > 1 ? `<polygon class="ch-area" points="${x(0).toFixed(1)},${H - B} ${pts.join(' ')} ${x(vals.length - 1).toFixed(1)},${H - B}"/>` : '';
+  const dots = vals.map((v, i) => `<circle class="ch-dot" ${colors[i] ? `style="stroke:${colors[i]};fill:${colors[i]}"` : ''} cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3"><title>${esc(labels[i])} : ${v.toFixed(dec)}</title></circle>`).join('');
   const mk = vals.length > 1 ? marks.map(m => {
     const mx = x(m.pos).toFixed(1);
     return `<line x1="${mx}" x2="${mx}" y1="${T}" y2="${H - B}" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>` +

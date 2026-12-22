@@ -2,6 +2,9 @@
 'use strict';
 
 function renderHome() {
+  const head = $('#home-profile');
+  head.onclick = () => { $('[data-action="tab"][data-tab="data"]').click(); setOpen('profil'); };
+  head.onkeydown = e => { if (e.key === 'Enter') head.click(); };
   const name = (store.get(KEYS.profile, {}).name || '').trim().split(' ')[0];
   $('#home-hello').textContent = name ? `Bonjour ${name}` : 'Bonjour';
 

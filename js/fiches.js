@@ -82,6 +82,7 @@ function varOpen(sheetId, variantId, copyFrom) {
   $('#v-bow').value = sh ? sh.bow : (store.get(KEYS.profile, {}).bow || '');
   $('#v-date').value = variantId && src ? src.date : today();
   $('#v-label').value = variantId && src ? (src.label || '') : '';
+  $('#v-change').value = variantId && src ? (src.change || '') : '';
   VAR_FIELDS.forEach(([k, id]) => { $('#' + id).value = src && src[k] !== undefined ? src[k] : ''; });   // une nouvelle variante repart de la précédente
   $('#dlg-var').showModal();
 }
@@ -103,10 +104,15 @@ function varSave() {
     const val = type === 'num' ? parseFloat(raw) : type === 'int' ? parseInt(raw, 10) : raw.slice(0, k === 'notes' ? 300 : 30);
     if (type === 'str' ? val : val > 0) o[k] = type === 'str' ? $('#' + id).value.trim().slice(0, k === 'notes' ? 300 : 30) : (type === 'int' ? Math.min(24, val) : Math.min(20, val)); else delete o[k];
   });
+  const change = $('#v-change').value.trim().slice(0, 80);
+  if (change) o.change = change; else delete o.change;
+  const gear = getGear().filter(g => g.id !== 'g-' + o.id);
+  if (change) gear.push({ id: 'g-' + o.id, date: o.date, text: change });
+  store.set(KEYS.gear, gear);
   if (!v) sh.variants.push(o);
   saveSheets(list);
   $('#dlg-var').close();
-  renderSheets(); renderSheetSelect();
+  renderSheets(); renderGear(); renderSheetSelect();
   toast('Fiche enregistrée.');
 }
 async function varDel(sheetId, id) {
@@ -114,6 +120,8 @@ async function varDel(sheetId, id) {
   const list = getSheets(), sh = list.find(x => x.id === sheetId);
   if (!sh) return;
   sh.variants = sh.variants.filter(v => v.id !== id);
+  store.set(KEYS.gear, getGear().filter(g => g.id !== 'g-' + id));
+  renderGear();
   saveSheets(sh.variants.length ? list : list.filter(x => x !== sh));
   renderSheets(); renderSheetSelect();
 }

@@ -25,8 +25,8 @@ function grSvg(series, left, right, label) {
     const n = s.span || s.v.length;
     const p = s.v.map((v, i) => [n > 1 ? 34 + i * 276 / (n - 1) : 172, y(v)]);
     const pts = p.map(q => q.join(',')).join(' ');
-    if (p.length > 1) g += `<polyline class="ch-line ch-raw" style="stroke:${s.c}" points="${pts}"/>`;
-    g += p.map(q => `<circle class="ch-dot" style="stroke:${s.c};fill:${s.c}" cx="${q[0]}" cy="${q[1]}" r="2.2"/>`).join('');
+    if (p.length > 1) g += `<polygon points="${p[0][0]},112 ${pts} ${p[p.length - 1][0]},112" style="fill:${s.c};opacity:.12"/><polyline class="ch-line" style="stroke:${s.c}" points="${pts}"/>`;
+    g += p.map(q => `<circle class="ch-dot" style="stroke:${s.c}" cx="${q[0]}" cy="${q[1]}" r="3"/>`).join('');
     if (s.trend && s.v.length > 2) g += `<polyline class="ch-line ch-trend" style="stroke:${s.c}" points="${s.trend.map((v, i) => `${p[i][0]},${y(v)}`).join(' ')}"/>`;
   });
   return `<svg class="chart" viewBox="0 0 320 132" role="img" aria-label="${t(label)}">${g}<text class="axt" x="34" y="128">${left}</text><text class="axt" x="310" y="128" text-anchor="end">${right}</text></svg>`;

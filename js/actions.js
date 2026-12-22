@@ -26,7 +26,7 @@ function setMode(m) {
 
 /* ---------- Actions (délégation d'événements) ---------- */
 
-const APP_VERSION = 'v46 · 22 déc. 2026';
+const APP_VERSION = 'v47 · 22 déc. 2026';
 let deferredInstall = null;
 
 const actions = {
@@ -88,7 +88,6 @@ const actions = {
   'var-save': () => varSave(),
   'var-del': d => varDel(d.sheet, d.id),
   'sheet-del': d => sheetDel(d.sheet),
-  'gear-add': () => addGear(),
   'gear-del': d => delGear(d.id),
   'map-view': d => { app.mapView = d.view; renderImpactMap(); },
   'refresh-app': async () => {
