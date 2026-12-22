@@ -393,8 +393,6 @@ function renderStats() {
   const maxes = new Set();
   data.forEach(s => {
     const st = sessionStats(s);
-    best = Math.max(best, st.total);
-    maxes.add(st.max);
     endsN += endsOf(s).filter(e => e.length).length;
     st.arrows.forEach(a => {
       arrowsN++; scoreSum += a.scoreVal;
@@ -404,6 +402,9 @@ function renderStats() {
       else dist['5 à 1']++;
     });
   });
+
+  // meilleur score : les deux séries de 10 volées groupées comptent aussi
+  data.concat(groupsOf(data)).forEach(s => { const st = sessionStats(s); best = Math.max(best, st.total); maxes.add(st.max); });
 
   $('#kpis').innerHTML = `
     <div class="kpi"><b>${best}</b><span>Meilleur score${maxes.size === 1 ? ` (sur ${[...maxes][0]})` : ''}</span></div>
