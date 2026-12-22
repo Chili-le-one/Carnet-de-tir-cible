@@ -4,6 +4,13 @@
 
 const GR_C10 = '#c0503a', GR_C20 = '#3b82c4';
 
+/* Droite de tendance (moindres carrés). */
+function straight(v) {
+  const n = v.length, mx = (n - 1) / 2, my = v.reduce((a, b) => a + b, 0) / n;
+  const k = v.reduce((a, y, i) => a + (i - mx) * (y - my), 0) / (v.reduce((a, _, i) => a + (i - mx) ** 2, 0) || 1);
+  return v.map((_, i) => my + k * (i - mx));
+}
+
 // series : [{ v: [valeurs], c: couleur }]
 function grSvg(series, left, right, label) {
   const all = series.flatMap(s => s.v);
@@ -18,8 +25,9 @@ function grSvg(series, left, right, label) {
     const n = s.span || s.v.length;
     const p = s.v.map((v, i) => [n > 1 ? 34 + i * 276 / (n - 1) : 172, y(v)]);
     const pts = p.map(q => q.join(',')).join(' ');
-    if (p.length > 1) g += `<polygon points="${p[0][0]},112 ${pts} ${p[p.length - 1][0]},112" style="fill:${s.c};opacity:.12"/><polyline class="ch-line" style="stroke:${s.c}" points="${pts}"/>`;
-    g += p.map(q => `<circle class="ch-dot" style="stroke:${s.c}" cx="${q[0]}" cy="${q[1]}" r="4"/>`).join('');
+    if (p.length > 1) g += `<polyline class="ch-line ch-raw" style="stroke:${s.c}" points="${pts}"/>`;
+    g += p.map(q => `<circle class="ch-dot" style="stroke:${s.c};fill:${s.c}" cx="${q[0]}" cy="${q[1]}" r="2.2"/>`).join('');
+    if (s.trend && s.v.length > 2) g += `<polyline class="ch-line ch-trend" style="stroke:${s.c}" points="${s.trend.map((v, i) => `${p[i][0]},${y(v)}`).join(' ')}"/>`;
   });
   return `<svg class="chart" viewBox="0 0 320 132" role="img" aria-label="${t(label)}">${g}<text class="axt" x="34" y="128">${left}</text><text class="axt" x="310" y="128" text-anchor="end">${right}</text></svg>`;
 }
@@ -40,7 +48,8 @@ function renderGraphs(data) {
     const st = f.list.map(sessionStats);
     const same = st.length && st.every(x => x.max === st[0].max);
     const txt = !st.length ? '–' : same ? `<b>${Math.round(avg(st.map(x => x.total)))}</b>/${st[0].max}` : `<b>${Math.round(avg(st.map(x => x.total / x.max * 100)))}</b> %`;
-    return { c: f.c, v: st.slice(-8).map(x => x.total / x.max * 100), txt: `${f.n} ${t('volées')} : ${txt}` };
+    const pct = st.map(x => x.total / x.max * 100);
+    return { c: f.c, v: pct.slice(-8), trend: rolling(pct).slice(-8), txt: `${f.n} ${t('volées')} : ${txt}` };
   });
 
   // 2. moyenne par numéro de volée (seulement les volées du nombre de flèches le plus courant)
@@ -50,7 +59,7 @@ function renderGraphs(data) {
   const ends = fmt.map(f => {
     const list = f.list.filter(s => s.config.arrowsPerEnd === ape);
     const v = list.length ? Array.from({ length: f.n }, (_, i) => avg(list.map(s => sumScore(endsOf(s)[i] || [])))) : [];
-    return { c: f.c, v, span: 20 };
+    return { c: f.c, v, span: 20, trend: straight(v) };
   });
 
   const h = s => `<h3 style="margin:10px 0 4px">${t(s)}</h3>`;

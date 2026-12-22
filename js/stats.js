@@ -135,6 +135,9 @@ function fillFilters() {
   $('#f-bow-wrap').hidden = bows.length < 2;
 }
 
+/* Tendance : moyenne glissante des 5 dernières valeurs. */
+const rolling = v => v.map((_, i) => { const a = v.slice(Math.max(0, i - 4), i + 1); return a.reduce((x, y) => x + y, 0) / a.length; });
+
 function lineChart(vals, labels, dec, marks = [], colors = []) {
   const W = 320, H = 160, L = 34, R = 10, T = 12, B = 24;
   let lo = Math.min(...vals), hi = Math.max(...vals);
@@ -148,9 +151,10 @@ function lineChart(vals, labels, dec, marks = [], colors = []) {
     g += `<line class="gl" x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="axt" x="${L - 5}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end">${v.toFixed(dec)}</text>`;
   });
   const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
-  const line = vals.length > 1 ? `<polyline class="ch-line" points="${pts.join(' ')}"/>` : '';
-  const area = vals.length > 1 ? `<polygon class="ch-area" points="${x(0).toFixed(1)},${H - B} ${pts.join(' ')} ${x(vals.length - 1).toFixed(1)},${H - B}"/>` : '';
-  const dots = vals.map((v, i) => `<circle class="ch-dot" ${colors[i] ? `style="stroke:${colors[i]};fill:${colors[i]}"` : ''} cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="4"><title>${esc(labels[i])} : ${v.toFixed(dec)}</title></circle>`).join('');
+  const line = (vals.length > 1 ? `<polyline class="ch-line${vals.length > 2 ? ' ch-raw' : ''}" points="${pts.join(' ')}"/>` : '') +
+    (vals.length > 2 ? `<polyline class="ch-line ch-trend" points="${rolling(vals).map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"/>` : '');
+  const area = '';
+  const dots = vals.map((v, i) => `<circle class="ch-dot" ${colors[i] ? `style="stroke:${colors[i]};fill:${colors[i]}"` : ''} cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.5"><title>${esc(labels[i])} : ${v.toFixed(dec)}</title></circle>`).join('');
   const mk = vals.length > 1 ? marks.map(m => {
     const mx = x(m.pos).toFixed(1);
     return `<line x1="${mx}" x2="${mx}" y1="${T}" y2="${H - B}" style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>` +
