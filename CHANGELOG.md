@@ -8,6 +8,11 @@ Les dates sont celles de la mise à disposition des fichiers.
 
 ---
 
+## v48 — 22 décembre 2026
+- Stats : « Meilleur score » compte les séries groupées.
+
+---
+
 ## v47 — 22 décembre 2026
 - Graphiques : retour à l’aspect précédent, points un peu plus petits, tendance en transparence.
 - Accueil : l’en-tête ouvre le profil.
