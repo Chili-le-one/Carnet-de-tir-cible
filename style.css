@@ -425,3 +425,10 @@ dialog.actsheet[open]{animation:act-up .2s ease-out}
 .home-gauge{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
 .home-gauge i{display:block;height:100%;background:#e0ac00}
 .home .nat-open{margin-top:0}
+
+.ch-line.ch-raw{stroke-width:1;opacity:.35}
+.ch-line.ch-trend{stroke-width:3}
+button.home-box{border:0;font:inherit;color:inherit;text-align:left}
+.year{padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.year h2,.year p{margin:0}
+.year p{display:flex;justify-content:space-between;gap:12px}

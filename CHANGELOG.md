@@ -8,6 +8,13 @@ Les dates sont celles de la mise à disposition des fichiers.
 
 ---
 
+## v46 — 22 décembre 2026
+- Graphiques : points plus petits et courbe de tendance.
+- Accueil : compte à rebours du prochain concours ; bilan de l’année (15 déc. au 31 janv.) avec image à partager.
+- Nouveaux textes non traduits en anglais.
+
+---
+
 ## v45 — 21 décembre 2026
 - Accueil : progression de la médaille arrondie, écart entre les cartes corrigé.
 
