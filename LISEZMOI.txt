@@ -1,0 +1,11 @@
+La Brasserie - fichiers
+
+Garder les dossiers css, js et images.
+
+Changer un dessin : modifier images/modeles/modele-xxx.png, puis l'enregistrer sous images/xxx.png
+(exemple : images/malterie.png). Supprimer images/xxx.png revient au dessin d'origine.
+Batiment : 128 x 141 pixels (ou meme proportion), fond transparent, base vers les 3/4 de la hauteur.
+porteur.png : 2 images de marche cote a cote, 32 x 24, tourne vers la droite.
+brouette.png : 12 x 9.
+Une image remplace aussi les fumees et animations du batiment.
+La charrette et l'interieur des ateliers ne sont pas encore remplacables.
