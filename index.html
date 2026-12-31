@@ -378,6 +378,7 @@
   <button data-action="tab" data-tab="data"><span data-i="tab-reglages"></span>Réglages</button>
 </nav>
 
+<!-- ============ NOUVELLE SÉANCE ============ -->
 <dialog id="dlg-var" aria-labelledby="var-title">
   <div class="dlg">
     <div class="row between">
@@ -421,8 +422,11 @@
       <h2 id="setup-title">Nouvelle séance</h2>
       <button class="btn sm icon-only" data-action="close" data-target="dlg-setup" aria-label="Fermer"><span data-i="x"></span></button>
     </div>
+
     <p id="setup-profile" class="muted" style="margin:-6px 0 0;font-size:13px" hidden></p>
+
     <button class="btn" data-action="contest-open"><span data-i="flag"></span>Saisir un score de concours</button>
+
     <div id="resume-box" class="notice" hidden>
       <div><b>Séance en cours</b><div id="resume-info" class="muted"></div></div>
       <div class="row">
@@ -430,7 +434,9 @@
         <button class="btn sm danger" data-action="discard">Abandonner</button>
       </div>
     </div>
+
     <div class="lbl">Mes modèles<div id="presets" class="presets"></div><span class="muted" style="font-size:13px;font-weight:400">Touchez un modèle pour démarrer tout de suite.</span></div>
+
     <label>Distance
       <select id="cfg-distance">
         <option value="18m">18 mètres (salle)</option>
@@ -469,12 +475,180 @@
         <select id="cfg-ape"><option value="1">1 flèche</option><option value="2">2 flèches</option><option value="3">3 flèches</option><option value="4">4 flèches</option><option value="5">5 flèches</option><option value="6">6 flèches</option><option value="7">7 flèches</option><option value="8">8 flèches</option><option value="9">9 flèches</option><option value="10">10 flèches</option><option value="11">11 flèches</option><option value="12">12 flèches</option></select>
       </label>
       <label>Nombre de volées
-        <input id="cfg-ends" type="number" inputmode="numeric" min="1" max="30" value="10">
+        <input id="cfg-ends" type="number" inputmode="numeric" min="1" max="60" value="10">
       </label>
     </div>
-    <button class="btn primary big" data-action="start"><span data-i="check"></span>Démarrer</button>
+    <label>Volées d'essai (non comptées)
+      <input id="cfg-trial" type="number" inputmode="numeric" min="0" max="10" value="0">
+    </label>
+    <div class="adv adv-block">
+      <p class="sub-title">Enregistrer comme modèle</p>
+      <div class="fields">
+        <label>Nom du modèle<input id="tpl-name" maxlength="30" autocomplete="off" placeholder="ex. Mon entraînement du mardi"></label>
+        <button class="btn" data-action="tpl-save"><span data-i="check"></span>Enregistrer comme modèle</button>
+      </div>
+    </div>
+    <button class="btn primary big" data-action="start"><span data-i="check"></span>Démarrer la séance</button>
   </div>
 </dialog>
+
+<!-- ============ SCORE DE CONCOURS ============ -->
+<dialog id="dlg-contest" aria-labelledby="ct-title">
+  <div class="dlg">
+    <div class="row between">
+      <h2 id="ct-title">Score de concours</h2>
+      <button class="btn sm icon-only" data-action="close" data-target="dlg-contest" aria-label="Fermer"><span data-i="x"></span></button>
+    </div>
+    <div class="two">
+      <label>Date<input id="ct-date" type="date"></label>
+      <label>Nom du concours (facultatif)<input id="ct-name" maxlength="60" autocomplete="off"></label>
+    </div>
+    <div class="two">
+      <label>Distance<select id="ct-distance"></select></label>
+      <label>Blason<select id="ct-target"></select></label>
+    </div>
+    <label id="ct-custom-wrap" hidden>Distance personnalisée<input id="ct-custom" placeholder="ex. 40 m" autocomplete="off"></label>
+    <div class="two">
+      <label>Flèches par volée<select id="ct-ape"></select></label>
+      <label>Nombre de volées<input id="ct-ends" type="number" inputmode="numeric" min="1" max="60" value="10"></label>
+    </div>
+    <div id="ct-mode" class="seg" role="group" aria-label="Type de saisie">
+      <button data-action="ct-mode" data-m="total" aria-pressed="true">Score final</button>
+      <button data-action="ct-mode" data-m="arrows" aria-pressed="false">Toutes les flèches</button>
+    </div>
+    <div id="ct-total-box">
+      <label>Score final<input id="ct-total" type="number" inputmode="numeric" min="0" placeholder="ex. 540"></label>
+      <div class="two">
+        <label>Nombre de 10 (facultatif)<input id="ct-tens" type="number" inputmode="numeric" min="0"></label>
+        <label>dont X (facultatif)<input id="ct-xs" type="number" inputmode="numeric" min="0"></label>
+      </div>
+    </div>
+    <div id="ct-arrows-box" hidden>
+      <div id="ct-sum"></div>
+      <div id="ct-grid"></div>
+      <div id="ct-keys" class="keypad" role="group" aria-label="Valeur de la flèche"></div>
+      <button class="btn sm" style="margin-top:8px" data-action="ct-key" data-v="">Effacer cette flèche</button>
+    </div>
+    <button class="btn primary big" data-action="ct-save"><span data-i="check"></span>Enregistrer</button>
+  </div>
+</dialog>
+
+<!-- ============ BILAN ============ -->
+<dialog id="dlg-restore" aria-labelledby="restore-title">
+  <div class="dlg">
+    <div class="row between">
+      <h2 id="restore-title">Restaurer</h2>
+      <button class="btn sm icon-only" data-action="close" data-target="dlg-restore" aria-label="Fermer"><span data-i="x"></span></button>
+    </div>
+    <label class="btn big" for="file-import" style="cursor:pointer"><span data-i="download"></span>Depuis un fichier de sauvegarde</label>
+    <input id="file-import" class="sr-only" type="file">
+    <div>
+      <h3 style="margin-bottom:4px">Copies automatiques</h3>
+      <div id="copies-list"></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-qr" aria-labelledby="qr-title">
+  <div class="dlg">
+    <div class="row between">
+      <h2 id="qr-title">QR code de l'application</h2>
+      <button class="btn sm icon-only" data-action="close" data-target="dlg-qr" aria-label="Fermer"><span data-i="x"></span></button>
+    </div>
+    <div id="qr-box"></div>
+    <p class="muted" style="margin:0;font-size:13px;text-align:center">Faites scanner ce code avec l'appareil photo d'un téléphone pour ouvrir le Carnet de Tir Cible.</p>
+    <p id="qr-url" class="muted" style="margin:0;font-size:12px;text-align:center;word-break:break-all"></p>
+  </div>
+</dialog>
+
+<dialog id="dlg-endnotes" aria-labelledby="en-title">
+  <div class="dlg">
+    <h2 id="en-title">Notes de fin de séance</h2>
+    <p class="muted" style="margin:0">Conditions et remarques à noter maintenant (facultatif).</p>
+    <div class="fields">
+      <div class="two">
+        <label>Conditions
+          <select id="en-weather">
+                <option value="">–</option><option>Salle</option><option>Soleil</option><option>Nuageux</option>
+                <option>Vent</option><option>Pluie</option><option>Froid</option><option>Chaud</option>
+              </select>
+        </label>
+        <label>Distance réelle<input id="en-real" placeholder="ex. 71 m" autocomplete="off"></label>
+      </div>
+      <div class="lbl">Sensations (1 = difficile, 5 = excellent)
+        <div class="feel" id="en-feel">
+          <button data-action="en-feel" data-v="1" aria-pressed="false">1</button><button data-action="en-feel" data-v="2" aria-pressed="false">2</button><button data-action="en-feel" data-v="3" aria-pressed="false">3</button><button data-action="en-feel" data-v="4" aria-pressed="false">4</button><button data-action="en-feel" data-v="5" aria-pressed="false">5</button>
+        </div>
+      </div>
+      <label>Réglages, remarques<textarea id="en-text" rows="3" placeholder="Fenêtre, viseur, repère, point faible…"></textarea></label>
+    </div>
+    <div class="grid2">
+      <button class="btn" data-action="endnotes-skip">Passer</button>
+      <button class="btn primary" data-action="endnotes-save">Enregistrer</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-summary" aria-labelledby="sum-title">
+  <div class="dlg" id="summary-body"></div>
+</dialog>
+
+<!-- ============ MODIFIER UNE FLÈCHE ============ -->
+<dialog id="dlg-edit" aria-labelledby="edit-title">
+  <div class="dlg" id="edit-body"></div>
+</dialog>
+
+<dialog id="dlg-confirm" aria-labelledby="confirm-msg">
+  <div class="dlg">
+    <p id="confirm-msg" style="margin:0;font-weight:650"></p>
+    <div class="grid2">
+      <button class="btn" id="confirm-no">Annuler</button>
+      <button class="btn primary" id="confirm-yes">Confirmer</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-act" class="actsheet" aria-labelledby="act-title">
+  <div class="dlg">
+    <div class="act-grab" aria-hidden="true"></div>
+    <h3 id="act-title" style="margin:0"></h3>
+    <div id="act-list" class="act-list"></div>
+    <button class="btn" data-action="close" data-target="dlg-act">Annuler</button>
+  </div>
+</dialog>
+
+<div id="ord-top" hidden>
+  <span>Touchez ↑ ↓ pour déplacer les fenêtres</span>
+  <span class="row"><button class="btn sm" data-action="ord-reset">Rétablir</button><button class="btn primary sm" data-action="ord-end">Terminé</button></span>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:16px">Cette application a besoin de JavaScript pour fonctionner.</p></noscript>
+
+<script src="i18n.js"></script>
+
+<script src="js/core.js"></script>
+<script src="js/saisie.js"></script>
+<script src="js/outils.js"></script>
+<script src="js/bilan.js"></script>
+<script src="js/graphes.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/cartes.js"></script>
+<script src="js/historique.js"></script>
+<script src="js/medailles.js"></script>
+<script src="js/concours.js"></script>
+<script src="js/sauvegarde.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/reglages.js"></script>
+<script src="js/fiches.js"></script>
+<script src="js/ordre.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/events.js"></script>
+<script src="js/accueil.js"></script>
+<script src="js/nature.js"></script>
+<script src="js/main.js"></script>
 
 <script type="module">
 import { autoAttachSyncUI } from './js/sync.js';
