@@ -181,7 +181,7 @@
     <div id="stats-body" hidden>
       <div class="kpis" id="kpis" data-ord="kpis" data-grp="resume"></div>
       <div class="card" id="graphs-card" data-ord="graphes" data-grp="resume"></div>
-      <div class="card" data-ord="evolution" data-grp="resume">
+      <div class="card" id="evolution" data-ord="evolution" data-grp="resume">
         <h3 id="evo-title">Évolution</h3>
         <p class="muted hint" id="evo-note" style="margin:2px 0 8px;font-size:13px"></p>
         <div id="evo-chart"></div>
@@ -378,7 +378,6 @@
   <button data-action="tab" data-tab="data"><span data-i="tab-reglages"></span>Réglages</button>
 </nav>
 
-<!-- ============ NOUVELLE SÉANCE ============ -->
 <dialog id="dlg-var" aria-labelledby="var-title">
   <div class="dlg">
     <div class="row between">
@@ -411,7 +410,7 @@
       <label>Empennage<input id="v-fletch" maxlength="30" autocomplete="off"></label>
     </div>
     <label>Qu’est-ce qui a changé ?<input id="v-change" maxlength="80" placeholder="ex. Nouvelle corde" autocomplete="off"></label>
-      <label>Remarques<textarea id="v-notes" rows="2" maxlength="300"></textarea></label>
+    <label>Remarques<textarea id="v-notes" rows="2" maxlength="300"></textarea></label>
     <button class="btn primary big" data-action="var-save"><span data-i="check"></span>Enregistrer</button>
   </div>
 </dialog>
@@ -422,11 +421,8 @@
       <h2 id="setup-title">Nouvelle séance</h2>
       <button class="btn sm icon-only" data-action="close" data-target="dlg-setup" aria-label="Fermer"><span data-i="x"></span></button>
     </div>
-
     <p id="setup-profile" class="muted" style="margin:-6px 0 0;font-size:13px" hidden></p>
-
     <button class="btn" data-action="contest-open"><span data-i="flag"></span>Saisir un score de concours</button>
-
     <div id="resume-box" class="notice" hidden>
       <div><b>Séance en cours</b><div id="resume-info" class="muted"></div></div>
       <div class="row">
@@ -434,9 +430,7 @@
         <button class="btn sm danger" data-action="discard">Abandonner</button>
       </div>
     </div>
-
     <div class="lbl">Mes modèles<div id="presets" class="presets"></div><span class="muted" style="font-size:13px;font-weight:400">Touchez un modèle pour démarrer tout de suite.</span></div>
-
     <label>Distance
       <select id="cfg-distance">
         <option value="18m">18 mètres (salle)</option>
