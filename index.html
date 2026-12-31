@@ -229,7 +229,7 @@
     <div id="set-home">
     <div class="row between" style="margin-bottom:8px"><span class="muted" style="font-size:14px">Mode simple : réglages avancés masqués</span><button class="btn sm" id="btn-adv" data-action="adv-toggle">Tout afficher</button></div>
     <script>try{if(localStorage.getItem("carnet_tir_avances")==="1"){document.getElementById("tab-data").classList.add("show-adv");document.getElementById("btn-adv").textContent="Mode simple";}}catch(e){}</script>
-    <div class="card menu"><button class="menu-row" data-action="set-open" data-s="profil"><span>Mon profil<small>Archer, arc, matériel</small></span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="prefs"><span>Préférences<small>Thème, langue, minuteur, loupe</small></span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="modeles"><span>Modèles de séance</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="dispo"><span>Disposition</span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="sauvegarde"><span>Sauvegarde<small>Export, import, copies</small></span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="synchro"><span>Synchronisation privée<small>Google Sheets (optionnel)</small></span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="appli"><span>Application</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="zone"><span>Zone sensible</span><i aria-hidden="true">›</i></button></div></div>
+    <div class="card menu"><button class="menu-row" data-action="set-open" data-s="profil"><span>Mon profil<small>Archer, arc, matériel</small></span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="prefs"><span>Préférences<small>Thème, langue, minuteur, loupe</small></span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="modeles"><span>Modèles de séance</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="dispo"><span>Disposition</span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="sauvegarde"><span>Sauvegarde<small>Export, import, copies</small></span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="appli"><span>Application</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="zone"><span>Zone sensible</span><i aria-hidden="true">›</i></button></div></div>
     <div class="card set-sec" data-set="profil">
       <div class="set-back"><button class="btn sm" data-action="set-back">‹ Réglages</button></div>
       <h2>Mon profil</h2>
@@ -340,12 +340,6 @@
           <button class="btn danger" data-action="copies-clear"><span data-i="trash"></span>Supprimer les copies automatiques</button>
         </div>
       </div>
-    </div>
-
-    <div class="card set-sec" data-set="synchro">
-      <div class="set-back"><button class="btn sm" data-action="set-back">‹ Réglages</button></div>
-      <h2>Synchronisation privée</h2>
-      <div id="private-sync-mount"></div>
     </div>
 
     <div class="card set-sec" data-set="appli">
@@ -654,36 +648,5 @@
 <script src="js/nature.js"></script>
 <script src="js/main.js"></script>
 
-<script type="module">
-import { autoAttachSyncUI } from './js/sync.js';
-
-function bootSync() {
-  autoAttachSyncUI('#private-sync-mount', {
-    getLocalState: () => {
-      const snapshot = {};
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && k !== 'carnet_private_sync_v1') {
-          snapshot[k] = localStorage.getItem(k);
-        }
-      }
-      return snapshot;
-    },
-    applyRemoteState: (data) => {
-      if (!data || typeof data !== 'object') return;
-      Object.entries(data).forEach(([k, v]) => {
-        if (k === 'carnet_private_sync_v1') return;
-        localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
-      });
-    }
-  });
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', bootSync, { once: true });
-} else {
-  bootSync();
-}
-</script>
 </body>
 </html>

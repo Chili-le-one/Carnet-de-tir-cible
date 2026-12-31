@@ -8,6 +8,11 @@ Les dates sont celles de la mise à disposition des fichiers.
 
 ---
 
+## v50 — 31 décembre 2026
+- Retrait de la « Synchronisation privée » (Google Sheets), à refaire. Fichiers supprimés : `js/sync.js`, `js/sync-ui.js`, `README-SYNC.md`.
+
+---
+
 ## v49 — 31 décembre 2026
 - Calendrier : un concours a un type (Salle, TAE, Nature, 3D, Campagne, Beursault) et un endroit, et peut être modifié.
 - « Saisir un score passé » : choix Concours ou Entraînement.

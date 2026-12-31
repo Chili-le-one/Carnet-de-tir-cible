@@ -26,7 +26,7 @@ function setMode(m) {
 
 /* ---------- Actions (délégation d'événements) ---------- */
 
-const APP_VERSION = 'v49 · 31 déc. 2026';
+const APP_VERSION = 'v50 · 31 déc. 2026';
 let deferredInstall = null;
 
 const actions = {
