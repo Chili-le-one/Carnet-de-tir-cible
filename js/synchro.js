@@ -102,7 +102,7 @@ async function syRun() {
   const show = () => {
     const c = syCfg();
     row.hidden = !c.on;
-    url.value = c.url || 'https://script.google.com/macros/s/AKfycbwClpYVI0uCQZkXQuw6bXXOsevOZXtdgNHAx0YwBw5Spnjd5kTRzvG8y-m-QfELxlzs/exec'; key.value = c.key || '';
+    url.value = c.url || ''; key.value = c.key || '';
     if (c.last) say('Dernière synchronisation : ' + fmtDate(c.last, true) + '.');
   };
   show();
