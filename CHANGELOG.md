@@ -2,6 +2,78 @@
 
 Numéros : le 2e chiffre augmente pour une nouveauté, le 3e pour une correction.
 
+## 0.33.0
+- Boutons, menus et icônes au style médiéval
+
+## 0.32.0
+- Ferme, malterie, brasserie et taverne au nouveau style médiéval
+- Affichage plus net
+
+## 0.31.2
+- Les livraisons d’île déjà faites donnent leurs points Givre ou Braise
+- Une île débloquée ne redemande plus à l’être
+
+## 0.31.1
+- Sur une île : seule sa commande est affichée, avec le nombre de livraisons et une alerte si la cave est trop petite
+
+## 0.31.0
+- Entrepôt : grenier à grain, cave et salle des trésors dessinés comme des ateliers
+
+## 0.30.1
+- Correction : les points de technologie se gagnent de nouveau (anciennes parties)
+
+## 0.30.0
+- Entrepôt : trois salles (silos à malt, cave à fûts, grenier à trésors), agrandissables
+- Vente par quantité
+- « Grain » remplacé par « malt »
+
+## 0.29.2
+- Commandes des îles de nouveau visibles partout
+- Les ouvriers ne sortent plus des ateliers
+- La taverne est entourée de terre
+- Icône du moulin : une roue à aubes
+
+## 0.29.1
+- La taille d’un champ compte toutes les cases reliées, quelle que soit la forme
+
+## 0.29.0
+- Une ferme de chaque type par parcelle (les autres sont remboursées)
+- Fermes et moulins : deux niveaux à acheter ; les grands champs donnent plus de réserve
+- Nouveau moulin à eau
+- Nouveaux ateliers plus étroits, qui s’élargissent avec les niveaux
+
+## 0.28.3
+- Les ouvriers des ateliers marchent moins vite
+
+## 0.28.2
+- Correction : les porteurs ne défilent plus en accéléré au retour sur une île
+
+## 0.28.1
+- Correction : le jeu ne se fige plus au retour sur une île
+
+## 0.28.0
+- Jeu plus difficile : technologies, améliorations et commandes plus chères ou plus grosses
+- Îles : bâtiments plus chers, production plus lente, moins de terre utile, transport à reconstruire
+- Technologies et points propres à chaque île (Givre, Braise) ; recettes pils et stout à débloquer
+
+## 0.27.2
+- Nouveau voilier à deux mâts, qui quitte le quai et revient du large
+- Les livraisons des îles accostent au port de départ
+
+## 0.27.1
+- Volcan en relief et mares de lave, comme sur l’aperçu
+- Le port est remplacé par le ponton et le bateau
+
+## 0.27.0
+- Nouveau volcan, coulées de lave animées, arbres brûlés
+- Glacier redessiné, à poser près d’une montagne
+- Port avec ponton et bateau visible
+
+## 0.26.1
+- Correction : les charrettes à cheval réapparaissent après leur pause
+- Correction : chemins et moulins ne sont plus effacés sur les autres îles
+- La neige et le sol volcanique passent sous les chemins et les bâtiments
+
 ## 0.26.0
 - Une commande par île débloquée ; le bateau charge et part seul vers la taverne
 - Correction : les porteurs ne restent plus bloqués quand l’entrepôt est plein
