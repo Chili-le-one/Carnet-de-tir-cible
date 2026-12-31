@@ -1,5 +1,5 @@
 const SYNC_CFG_KEY = 'carnet_private_sync_v1';
-const DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycbyedc0XhW4Fi2KE-fEFC3HR2aP4vzOFfMswctrPLKWg7NKorrt3bFtlk_Qap1Bt4yfuGA/exec';
+const DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycbzfdbIu1tOuWO_KL4HG_X_ArUcb_Z5721tU67dICkT4MpfaCVFAGGqXBBzC-6Z4rdEj0g/exec';
 
 export function getSyncConfig() {
   try {
