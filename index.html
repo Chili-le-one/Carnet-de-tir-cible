@@ -212,7 +212,7 @@
 
   <!-- ============ HISTORIQUE ============ -->
   <section id="tab-history" hidden>
-    <button class="btn" style="margin-bottom:10px" data-action="contest-open"><span data-i="flag"></span>Saisir un score de concours</button>
+    <button class="btn" style="margin-bottom:10px" data-action="contest-open"><span data-i="flag"></span>Saisir un score passé</button>
     <div class="seg" id="hist-seg" role="group" aria-label="Affichage">
       <button data-action="hist-view" data-v="list" aria-pressed="true">Liste</button>
       <button data-action="hist-view" data-v="cal" aria-pressed="false">Calendrier</button>
@@ -425,7 +425,7 @@
 
     <p id="setup-profile" class="muted" style="margin:-6px 0 0;font-size:13px" hidden></p>
 
-    <button class="btn" data-action="contest-open"><span data-i="flag"></span>Saisir un score de concours</button>
+    <button class="btn" data-action="contest-open"><span data-i="flag"></span>Saisir un score passé</button>
 
     <div id="resume-box" class="notice" hidden>
       <div><b>Séance en cours</b><div id="resume-info" class="muted"></div></div>
@@ -496,12 +496,16 @@
 <dialog id="dlg-contest" aria-labelledby="ct-title">
   <div class="dlg">
     <div class="row between">
-      <h2 id="ct-title">Score de concours</h2>
+      <h2 id="ct-title">Saisir un score passé</h2>
       <button class="btn sm icon-only" data-action="close" data-target="dlg-contest" aria-label="Fermer"><span data-i="x"></span></button>
+    </div>
+    <div id="ct-kind" class="seg" role="group" aria-label="Entraînement ou concours">
+      <button data-action="ct-kind" data-k="contest" aria-pressed="true">Concours</button>
+      <button data-action="ct-kind" data-k="training" aria-pressed="false">Entraînement</button>
     </div>
     <div class="two">
       <label>Date<input id="ct-date" type="date"></label>
-      <label>Nom du concours (facultatif)<input id="ct-name" maxlength="60" autocomplete="off"></label>
+      <label id="ct-name-wrap">Nom du concours (facultatif)<input id="ct-name" maxlength="60" autocomplete="off"></label>
     </div>
     <div class="two">
       <label>Distance<select id="ct-distance"></select></label>

@@ -42,7 +42,7 @@ function renderContest() {
   if (!c) return;
   const days = Math.round((new Date(c.date + 'T12:00') - new Date(today + 'T12:00')) / 864e5);
   const date = new Date(c.date + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-  box.innerHTML = `<b>${days === 0 ? 'Concours aujourd’hui !' : days === 1 ? 'Concours demain' : `Concours dans ${days} jours`}</b><span>${esc(c.name ? c.name + ' · ' : '')}${date}</span>`;
+  box.innerHTML = `<b>${days === 0 ? 'Concours aujourd’hui !' : days === 1 ? 'Concours demain' : `Concours dans ${days} jours`}</b><span>${esc([c.type, c.name, c.place].filter(Boolean).map(x => x + ' · ').join(''))}${date}</span>`;
 }
 
 /* Bilan de l'année : proposé du 15 décembre au 31 janvier. Séances sur cible et volumes sans score. */

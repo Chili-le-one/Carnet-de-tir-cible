@@ -73,6 +73,10 @@ Les fichiers de `js/` sont des scripts classiques : ils partagent leurs variable
 ## Données ajoutées en v43
 - `s.group` : id de l’autre série de 10 volées. `groupsOf()` (core.js) calcule la séance virtuelle de 20 volées.
 
+## Données ajoutées en v49
+- `carnet_tir_concours` : `{ id, date, name, type, place }`, un par jour. Sauvegarde JSON : champ `contests` ; import par `mergeContests()` (historique.js), sans écraser.
+- Un score passé classé « Entraînement » n'a pas de `s.contest`.
+
 ## Données ajoutées en v24
 - `s.trial` : volées d'essai (à part de `s.ends`, donc jamais comptées) ; `config.trialEnds` = leur nombre. `currentEndIndex` est un rang global (essais d'abord).
 - `a.n` : numéro de la flèche ; `config.trackNums` active le suivi.

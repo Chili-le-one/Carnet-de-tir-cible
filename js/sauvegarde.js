@@ -24,11 +24,12 @@ function renderBackupBanner() {
 /* Contenu d'une sauvegarde : les séances, plus les fiches de réglage s'il y en a.
    Sans fiche, on garde l'ancien format (un simple tableau de séances). */
 function backupData() {
-  const sheets = getSheets(), vols = volumes();
-  if (!sheets.length && !vols.length) return app.sessions;
+  const sheets = getSheets(), vols = volumes(), contests = store.get(KEYS.contests, []);
+  if (!sheets.length && !vols.length && !contests.length) return app.sessions;
   const out = { app: 'carnet-tir-cible', sessions: app.sessions };
   if (sheets.length) out.sheets = sheets;
   if (vols.length) out.volumes = vols;
+  if (contests.length) out.contests = contests;
   return out;
 }
 const backupJson = pretty => JSON.stringify(backupData(), null, pretty ? 2 : 0);
@@ -88,17 +89,19 @@ function importFromText(text) {
   let data;
   try { data = JSON.parse(String(text).replace(/^\uFEFF/, '').trim()); }
   catch (e) { say("Texte illisible : ce n'est pas une sauvegarde JSON valide.", true); return; }
-  let sheetsIn = null, volsIn = null;
+  let sheetsIn = null, volsIn = null, contestsIn = null;
   if (data && !Array.isArray(data)) {
     sheetsIn = Array.isArray(data.sheets) ? data.sheets : null;
     volsIn = Array.isArray(data.volumes) ? data.volumes : null;
-    data = Array.isArray(data.sessions) ? data.sessions : ((sheetsIn || volsIn) ? [] : [data]);
+    contestsIn = Array.isArray(data.contests) ? data.contests : null;
+    data = Array.isArray(data.sessions) ? data.sessions : ((sheetsIn || volsIn || contestsIn) ? [] : [data]);
   }
-  if (!Array.isArray(data) || (!data.length && !sheetsIn && !volsIn)) { say('Aucune séance trouvée dans cette sauvegarde.', true); return; }
+  if (!Array.isArray(data) || (!data.length && !sheetsIn && !volsIn && !contestsIn)) { say('Aucune séance trouvée dans cette sauvegarde.', true); return; }
   const sheetsAdded = sheetsIn ? mergeSheets(sheetsIn) : 0;
   if (sheetsAdded) { renderSheets(); renderSheetSelect(); }
   const volsAdded = volsIn ? mergeVolumes(volsIn) : 0;
-  if (volsAdded) renderHistory();
+  const contestsAdded = contestsIn ? mergeContests(contestsIn) : 0;
+  if (volsAdded || contestsAdded) renderHistory();
 
   const known = new Set(app.sessions.map(x => x.id));
   const fresh = []; let dup = 0, bad = 0;
@@ -120,11 +123,11 @@ function importFromText(text) {
     saveSessions();
   }
   const parts = [];
-  if (fresh.length || !(sheetsAdded || volsAdded)) parts.push(`${fresh.length} séance${fresh.length > 1 ? 's' : ''} importée${fresh.length > 1 ? 's' : ''}`);
+  if (fresh.length || !(sheetsAdded || volsAdded || contestsAdded)) parts.push(`${fresh.length} séance${fresh.length > 1 ? 's' : ''} importée${fresh.length > 1 ? 's' : ''}`);
   if (dup) parts.push(`${dup} déjà présente${dup > 1 ? 's' : ''}`);
   if (bad) parts.push(`${bad} ignorée${bad > 1 ? 's' : ''} (format inconnu)`);
-  const sheetMsg = [sheetsAdded ? `${sheetsAdded} variante${sheetsAdded > 1 ? 's' : ''} de fiche ajoutée${sheetsAdded > 1 ? 's' : ''}.` : '', volsAdded ? `${volsAdded} volume${volsAdded > 1 ? 's' : ''} de flèches ajouté${volsAdded > 1 ? 's' : ''}.` : ''].filter(Boolean).join(' ');
-  say((parts.length ? parts.join(', ') + '.' + (sheetMsg ? ' ' : '') : '') + sheetMsg, !fresh.length && !sheetsAdded && !volsAdded && bad > 0);
+  const sheetMsg = [sheetsAdded ? `${sheetsAdded} variante${sheetsAdded > 1 ? 's' : ''} de fiche ajoutée${sheetsAdded > 1 ? 's' : ''}.` : '', volsAdded ? `${volsAdded} volume${volsAdded > 1 ? 's' : ''} de flèches ajouté${volsAdded > 1 ? 's' : ''}.` : '', contestsAdded ? `${contestsAdded} concours ajouté${contestsAdded > 1 ? 's' : ''} ou complété${contestsAdded > 1 ? 's' : ''}.` : ''].filter(Boolean).join(' ');
+  say((parts.length ? parts.join(', ') + '.' + (sheetMsg ? ' ' : '') : '') + sheetMsg, !fresh.length && !sheetsAdded && !volsAdded && !contestsAdded && bad > 0);
   if (fresh.length) $('#paste-json').value = '';
 }
 function importJSON(file) {
@@ -173,12 +176,12 @@ async function copiesAll() {
 /* À appeler AVANT le changement : l'état est figé tout de suite, l'écriture se fait ensuite. */
 async function copySave(reason) {
   if (!app.sessions.length) return;
-  const data = JSON.stringify(app.sessions), count = app.sessions.length, sheets = getSheets(), vols = volumes();
+  const data = JSON.stringify(app.sessions), count = app.sessions.length, sheets = getSheets(), vols = volumes(), contests = store.get(KEYS.contests, []);
   try {
     const old = await copiesAll();
     const db = await idbOpen();
     const os = db.transaction('copies', 'readwrite').objectStore('copies');
-    os.put({ ts: Math.max(Date.now(), old.length ? old[0].ts + 1 : 0), reason, count, data, sheets, volumes: vols });
+    os.put({ ts: Math.max(Date.now(), old.length ? old[0].ts + 1 : 0), reason, count, data, sheets, volumes: vols, contests });
     old.slice(7).forEach(c => os.delete(c.ts));
   } catch (e) {}
 }
@@ -203,6 +206,7 @@ async function restoreCopy(ts) {
   app.sessions = data.map(x => Object.assign(x, { finished: true }));
   saveSessions();
   if (c.sheets && mergeSheets(c.sheets)) { renderSheets(); renderSheetSelect(); }   // les fiches de la copie sont ajoutées à celles de l'appareil
+  if (c.contests) mergeContests(c.contests);
   if (c.volumes) mergeVolumes(c.volumes);   // comme les fiches : ajoutés à ceux de l'appareil
   if (app.session && app.session.finished) setSession(null);
   $('#dlg-restore').close();

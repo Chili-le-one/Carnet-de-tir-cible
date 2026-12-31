@@ -8,6 +8,14 @@ Les dates sont celles de la mise à disposition des fichiers.
 
 ---
 
+## v49 — 31 décembre 2026
+- Calendrier : un concours a un type (Salle, TAE, Nature, 3D, Campagne, Beursault) et un endroit, et peut être modifié.
+- « Saisir un score passé » : choix Concours ou Entraînement.
+- Les jours de concours sont inclus dans la sauvegarde, les copies automatiques et l’import.
+- Un concours à venir ne compte plus dans les médailles ni dans le bilan du mois.
+
+---
+
 ## v48 — 22 décembre 2026
 - Stats : « Meilleur score » compte les séries groupées.
 

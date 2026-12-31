@@ -104,13 +104,36 @@ function calMove(delta) {
   app.cal.y = d.getFullYear(); app.cal.m = d.getMonth();
   renderCalendar();
 }
+const CONTEST_TYPES = ['Salle', 'TAE', 'Nature', '3D', 'Campagne', 'Beursault'];
+const contestText = (v, n) => String(v || '').trim().slice(0, n || 60);
+/* Un concours par jour : on l'ajoute, ou on met à jour celui qui existe. */
 function contestAdd(day) {
   const list = store.get(KEYS.contests, []);
-  const input = $('#cal-name');
-  if (!list.some(c => c.date === day)) list.push({ id: 'c' + Date.now(), date: day, name: input ? input.value.trim().slice(0, 60) : '' });
+  let c = list.find(x => x.date === day);
+  const isNew = !c;
+  if (isNew) list.push(c = { id: 'c' + Date.now(), date: day });
+  c.name = contestText($('#cal-name').value);
+  c.type = contestText($('#cal-type').value, 20);
+  c.place = contestText($('#cal-place').value);
   store.set(KEYS.contests, list);
-  toast('Concours ajouté.');
+  toast(isNew ? 'Concours ajouté.' : 'Concours modifié.');
   renderHistory();
+}
+/* Import ou restauration : ajoute les jours manquants et complète les champs vides, sans rien écraser. */
+function mergeContests(list) {
+  const cur = store.get(KEYS.contests, []);
+  let n = 0;
+  list.forEach((c, i) => {
+    if (!c || !/^\d{4}-\d{2}-\d{2}$/.test(c.date)) return;
+    const inc = { name: contestText(c.name), type: contestText(c.type, 20), place: contestText(c.place) };
+    const old = cur.find(x => x.date === c.date);
+    if (!old) { cur.push(Object.assign({ id: String(c.id || 'c' + Date.now() + i), date: c.date }, inc)); n++; return; }
+    let changed = false;
+    Object.keys(inc).forEach(k => { if (!old[k] && inc[k]) { old[k] = inc[k]; changed = true; } });
+    if (changed) n++;
+  });
+  if (n) store.set(KEYS.contests, cur);
+  return n;
 }
 /* Volumes : flèches tirées un jour donné, sans score (ne comptent ni dans les moyennes ni dans les records). */
 const volumes = () => {
@@ -144,6 +167,16 @@ function contestDel(day) {
   toast('Concours retiré.');
   renderHistory();
 }
+function contestForm(day, c) {
+  const v = c || {};
+  const opts = ['', ...CONTEST_TYPES].map(t => `<option value="${t}"${t === (v.type || '') ? ' selected' : ''}>${t || 'Non précisé'}</option>`).join('');
+  return `<div class="fields" style="margin-top:12px"><h3>${c ? '★ Concours de ce jour' : 'Concours ce jour-là'}</h3>
+    <label>Type de concours<select id="cal-type">${opts}</select></label>
+    <label>Nom (facultatif)<input id="cal-name" maxlength="60" autocomplete="off" value="${esc(v.name || '')}"></label>
+    <label>Endroit (facultatif)<input id="cal-place" maxlength="60" autocomplete="off" value="${esc(v.place || '')}"></label>
+    <button class="btn" data-action="cal-contest-add" data-d="${day}">${c ? 'Enregistrer les changements' : '★ Ajouter ce concours'}</button>
+    ${c ? `<button class="btn sm danger" data-action="cal-contest-del" data-d="${day}">Retirer ce concours</button>` : ''}</div>`;
+}
 function renderCalendar() {
   const card = $('#cal-card'), now = new Date(), todayKey = dayKey(now), loc = window.__LOCALE || 'fr-FR';
   if (!app.cal) app.cal = { y: now.getFullYear(), m: now.getMonth(), sel: todayKey };
@@ -173,7 +206,7 @@ function renderCalendar() {
   const upHtml = up.length ? `<div class="cal-up"><h3>Prochains concours</h3>${up.map(c => {
     const n = Math.round((new Date(c.date + 'T00:00:00') - new Date(todayKey + 'T00:00:00')) / 864e5);
     const when = n === 0 ? "aujourd'hui" : n === 1 ? 'demain' : `dans ${n} jours`;
-    return `<div class="rec"><div><b>★ ${esc(c.name || 'Concours')}</b> <span class="muted">· ${new Date(c.date + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'short' })}</span></div><span class="chip">${when}</span></div>`;
+    return `<div class="rec"><div><b>★ ${esc(c.name || 'Concours')}</b> <span class="muted">· ${new Date(c.date + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'short' })}${[c.type, c.place].filter(Boolean).map(x => ' · ' + esc(x)).join('')}</span></div><span class="chip">${when}</span></div>`;
   }).join('')}</div>` : '';
 
   const sel = app.cal.sel, ds = byDay[sel] || [], contest = cmap[sel];
@@ -183,9 +216,7 @@ function renderCalendar() {
   const selHtml = `<div class="cal-sel"><h3 style="text-transform:capitalize;margin-bottom:6px">${selLabel}</h3>` +
     (ds.length ? ds.map(s => { const st = sessionStats(s); return `<div class="rec"><div><b>${st.total} pts</b> <span class="muted">· ${esc(s.config.distance)} · ${st.count} flèches</span></div><button class="btn sm" data-action="open-session" data-id="${esc(s.id)}">Consulter</button></div>`; }).join('')
       : (vols[sel] ? '' : '<p class="muted" style="margin:6px 0">Aucune séance ce jour.</p>')) + volHtml +
-    (contest
-      ? `<div class="rec"><div><b>★ ${esc(contest.name || 'Jour de concours')}</b></div><button class="btn sm danger" data-action="cal-contest-del" data-d="${sel}">Retirer</button></div>`
-      : `<div class="fields" style="margin-top:8px"><label>Nom du concours (facultatif)<input id="cal-name" maxlength="60" autocomplete="off"></label><button class="btn" data-action="cal-contest-add" data-d="${sel}">★ Marquer comme jour de concours</button></div>`) +
+    contestForm(sel, contest) +
     '</div>';
 
   card.innerHTML = `<div class="cal-head">

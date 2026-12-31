@@ -120,7 +120,7 @@ function medalMetrics() {
   let c = 0;
   ws.forEach((w, i) => { c = i && Math.round((w - ws[i - 1]) / WEEK) === 1 ? c + 1 : 1; if (c > m.weekStreak) m.weekStreak = c; });
   m.weekStreak = m.weekStreak || 0;
-  m.contests = store.get(KEYS.contests, []).length;
+  m.contests = store.get(KEYS.contests, []).filter(c => c.date <= dayKey(new Date())).length;
   return m;
 }
 

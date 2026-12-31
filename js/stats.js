@@ -312,7 +312,7 @@ function renderMonth() {
   const prev = periodSummary(sessionsBetween(app.sessions, +monthAt(monthOff - 1), +from));
   const label = from.toLocaleDateString(window.__LOCALE || 'fr-FR', { month: 'long', year: 'numeric' });
   const ym = `${from.getFullYear()}-${String(from.getMonth() + 1).padStart(2, '0')}`;
-  const contests = store.get(KEYS.contests, []).filter(c => c && String(c.date).slice(0, 7) === ym).length;
+  const contests = store.get(KEYS.contests, []).filter(c => c && String(c.date).slice(0, 7) === ym && c.date <= dayKey(new Date())).length;
   const pct = r => Math.round(r.tens / r.n * 100);
   const vs = (c, p, dec, show) => prev.n && show ? `<div class="muted" style="font-size:12px">${sgn(c - p, dec)} <span>vs mois préc.</span></div>` : '';
   const mini = (dt, dd, sub) => `<div class="mini"><dt>${dt}</dt><dd>${dd}</dd>${sub || ''}</div>`;

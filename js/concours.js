@@ -3,7 +3,7 @@
    Script classique : partage ses variables avec les autres fichiers de js/ (voir l'ordre dans index.html). */
 'use strict';
 
-const ct = { mode: 'total', ends: [], sel: null, editId: null };
+const ct = { kind: 'contest', mode: 'total', ends: [], sel: null, editId: null };
 const CT_KEYS = ['X', '10', '9', '8', '7', '6', '5', '4', '3', '2', '1', 'M'];
 
 (function ctStyle() {
@@ -50,10 +50,11 @@ function contestOpen(id) {
   $('#ct-tens').value = m.tens || '';
   $('#ct-xs').value = m.xs || '';
   ct.editId = ex ? ex.id : null;
+  ct.kind = ex && !ex.contest ? 'training' : 'contest';
   ct.mode = ex && !ex.manual ? 'arrows' : 'total';
   ct.ends = ex && !ex.manual ? ex.ends.map(e => e.map(a => a.valStr)) : [];
   ct.sel = { e: 0, i: 0 };
-  $('#ct-title').textContent = ex ? 'Modifier le concours' : 'Score de concours';
+  $('#ct-title').textContent = ex ? 'Modifier le score' : 'Saisir un score passé';
   ctKeysState();
   ctRender();
   if ($('#dlg-setup').open) $('#dlg-setup').close();
@@ -61,6 +62,8 @@ function contestOpen(id) {
 }
 
 function ctRender() {
+  $$('#ct-kind button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === ct.kind)));
+  $('#ct-name-wrap').hidden = ct.kind !== 'contest';
   $$('#ct-mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === ct.mode)));
   $('#ct-total-box').hidden = ct.mode !== 'total';
   $('#ct-arrows-box').hidden = ct.mode !== 'arrows';
@@ -98,7 +101,7 @@ function ctKey(v) {
 
 function ctSave() {
   const day = $('#ct-date').value;
-  if (!day) return toast('Choisissez la date du concours.', 'error');
+  if (!day) return toast('Choisissez la date.', 'error');
   const dist = $('#ct-distance').value === 'Custom' ? $('#ct-custom').value.trim() : $('#ct-distance').value;
   if (!dist) return toast('Indiquez la distance.', 'error');
   const ape = ctApe(), nb = ctNb(), name = $('#ct-name').value.trim().slice(0, 60);
@@ -124,15 +127,16 @@ function ctSave() {
   delete s.config.trialEnds; delete s.config.trackNums; delete s.trial; delete s.endedEarly;
   s.currentEndIndex = nb;
   s.finished = true;
-  s.contest = { name };
+  const isContest = ct.kind === 'contest';
+  if (isContest) s.contest = { name }; else delete s.contest;
   if (manual) { s.manual = manual; s.ends = []; } else { delete s.manual; s.ends = ends; }
   const list = store.get(KEYS.contests, []);
-  if (!list.some(c => c.date === day)) { list.push({ id: 'c' + Date.now(), date: day, name }); store.set(KEYS.contests, list); }
+  if (isContest && !list.some(c => c.date === day)) { list.push({ id: 'c' + Date.now(), date: day, name }); store.set(KEYS.contests, list); }
   archive(s);
-  copySave('concours');
+  copySave(isContest ? 'concours' : 'score saisi');
   $('#dlg-contest').close();
   switchTab('history');
-  toast('Concours enregistré.');
+  toast(isContest ? 'Concours enregistré.' : 'Entraînement enregistré.');
 }
 
 document.addEventListener('change', ev => {

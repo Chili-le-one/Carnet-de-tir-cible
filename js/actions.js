@@ -26,7 +26,7 @@ function setMode(m) {
 
 /* ---------- Actions (délégation d'événements) ---------- */
 
-const APP_VERSION = 'v48 · 22 déc. 2026';
+const APP_VERSION = 'v49 · 31 déc. 2026';
 let deferredInstall = null;
 
 const actions = {
@@ -47,6 +47,7 @@ const actions = {
   'set-back': () => setOpen(null),
   'contest-open': () => contestOpen(),
   'contest-edit': d => contestOpen(d.id),
+  'ct-kind': d => { ct.kind = d.k; ctRender(); },
   'ct-mode': d => { ct.mode = d.m; ctRender(); },
   'ct-cell': d => { ct.sel = { e: +d.e, i: +d.i }; ctRenderGrid(); },
   'ct-key': d => ctKey(d.v),
