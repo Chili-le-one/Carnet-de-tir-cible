@@ -8,6 +8,12 @@ Les dates sont celles de la mise à disposition des fichiers.
 
 ---
 
+## v51 — 31 décembre 2026
+- Nouvelle synchronisation privée avec Google Drive (menu caché : toucher cinq fois le numéro de version). Un bouton « Synchroniser » : séances, volumes, jours de concours, avec les modifications et suppressions. Les fiches de réglage sont seulement ajoutées.
+- Nouveaux fichiers : `js/synchro.js`, `synchro/Code.gs` (à installer chez Google).
+
+---
+
 ## v50 — 31 décembre 2026
 - Retrait de la « Synchronisation privée » (Google Sheets), à refaire. Fichiers supprimés : `js/sync.js`, `js/sync-ui.js`, `README-SYNC.md`.
 

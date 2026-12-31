@@ -73,6 +73,9 @@ Les fichiers de `js/` sont des scripts classiques : ils partagent leurs variable
 ## Données ajoutées en v43
 - `s.group` : id de l’autre série de 10 volées. `groupsOf()` (core.js) calcule la séance virtuelle de 20 volées.
 
+## Synchronisation (v51)
+- `js/synchro.js` + `synchro/Code.gs`. Fusion à trois (appareil, Drive, dernière synchro) : empreintes dans `carnet_tir_synchro_base`. Adresse et clé dans `carnet_tir_synchro` (jamais sauvegardées ni publiées).
+
 ## Données ajoutées en v49
 - `carnet_tir_concours` : `{ id, date, name, type, place }`, un par jour. Sauvegarde JSON : champ `contests` ; import par `mergeContests()` (historique.js), sans écraser.
 - Un score passé classé « Entraînement » n'a pas de `s.contest`.

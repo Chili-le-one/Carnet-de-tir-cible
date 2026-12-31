@@ -229,7 +229,7 @@
     <div id="set-home">
     <div class="row between" style="margin-bottom:8px"><span class="muted" style="font-size:14px">Mode simple : réglages avancés masqués</span><button class="btn sm" id="btn-adv" data-action="adv-toggle">Tout afficher</button></div>
     <script>try{if(localStorage.getItem("carnet_tir_avances")==="1"){document.getElementById("tab-data").classList.add("show-adv");document.getElementById("btn-adv").textContent="Mode simple";}}catch(e){}</script>
-    <div class="card menu"><button class="menu-row" data-action="set-open" data-s="profil"><span>Mon profil<small>Archer, arc, matériel</small></span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="prefs"><span>Préférences<small>Thème, langue, minuteur, loupe</small></span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="modeles"><span>Modèles de séance</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="dispo"><span>Disposition</span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="sauvegarde"><span>Sauvegarde<small>Export, import, copies</small></span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="appli"><span>Application</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="zone"><span>Zone sensible</span><i aria-hidden="true">›</i></button></div></div>
+    <div class="card menu"><button class="menu-row" data-action="set-open" data-s="profil"><span>Mon profil<small>Archer, arc, matériel</small></span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="prefs"><span>Préférences<small>Thème, langue, minuteur, loupe</small></span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="modeles"><span>Modèles de séance</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="dispo"><span>Disposition</span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="sauvegarde"><span>Sauvegarde<small>Export, import, copies</small></span><i aria-hidden="true">›</i></button><button class="menu-row" id="sync-row" data-action="set-open" data-s="synchro" hidden><span>Synchronisation<small>Mon Google Drive</small></span><i aria-hidden="true">›</i></button><button class="menu-row" data-action="set-open" data-s="appli"><span>Application</span><i aria-hidden="true">›</i></button><button class="menu-row adv" data-action="set-open" data-s="zone"><span>Zone sensible</span><i aria-hidden="true">›</i></button></div></div>
     <div class="card set-sec" data-set="profil">
       <div class="set-back"><button class="btn sm" data-action="set-back">‹ Réglages</button></div>
       <h2>Mon profil</h2>
@@ -339,6 +339,18 @@
           <p id="import-status" role="status" style="margin:0;font-weight:650" hidden></p>
           <button class="btn danger" data-action="copies-clear"><span data-i="trash"></span>Supprimer les copies automatiques</button>
         </div>
+      </div>
+    </div>
+
+    <div class="card set-sec" data-set="synchro">
+      <div class="set-back"><button class="btn sm" data-action="set-back">‹ Réglages</button></div>
+      <h2>Synchronisation</h2>
+      <div class="fields">
+        <label>Adresse du script<input id="sync-url" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
+        <label>Clé<input id="sync-key" type="password" autocomplete="off"></label>
+        <button class="btn primary big" id="sync-go" type="button">Synchroniser</button>
+        <p id="sync-status" class="muted" role="status" style="margin:0;font-size:13px"></p>
+        <button class="btn sm danger" id="sync-off" type="button">Désactiver sur cet appareil</button>
       </div>
     </div>
 
@@ -646,6 +658,7 @@
 <script src="js/events.js"></script>
 <script src="js/accueil.js"></script>
 <script src="js/nature.js"></script>
+<script src="js/synchro.js"></script>
 <script src="js/main.js"></script>
 
 </body>
